@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>安徽ETC - 全新UI设计</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366F1;
+      --primary-dark: #4F46E5;
+      --primary-light: #EEF2FF;
+      --accent: #F59E0B;
+      --accent-gradient: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+      --success: #10B981;
+      --success-light: #D1FAE5;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+      --info: #3B82F6;
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --text-tertiary: #9CA3AF;
+      --bg-primary: #F9FAFB;
+      --bg-card: #FFFFFF;
+      --bg-dark: #0F172A;
+      --glass: rgba(255,255,255,0.85);
+      --glass-border: rgba(255,255,255,0.5);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+      --shadow-glow: 0 0 40px rgba(99,102,241,0.15);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', 'Noto Sans SC', -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(ellipse at 20% 20%, rgba(99,102,241,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(245,158,11,0.1) 0%, transparent 50%);
+    }
+
+    /* 模拟手机 */
+    .phone-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 40px 20px;
+      flex-wrap: wrap;
+    }
+
+    .phone-frame {
+      width: 390px;
+      min-height: 844px;
+      background: var(--bg-primary);
+      border-radius: 44px;
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      overflow: hidden;
+      position: relative;
+      border: 10px solid #1F1F1F;
+    }
+
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 28px;
+      background: #1F1F1F;
+      border-radius: 20px;
+      z-index: 100;
+    }
+
+    .phone-frame::after {
+      content: '';
+      position: absolute;
+      top: 50px;
+      right: 16px;
+      width: 6px;
+      height: 60px;
+      background: linear-gradient(180deg, #333 0%, #666 50%, #333 100%);
+      border-radius: 4px;
+      z-index: 100;
+    }
+
+    /* 状态栏 */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 50px 24px 16px;
+      background: transparent;
+    }
+
+    .status-time {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-battery {
+      width: 24px;
+      height: 12px;
+      border: 1.5px solid var(--text-primary);
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .status-battery::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 5px;
+      background: var(--text-primary);
+      border-radius: 1px;
+    }
+
+    .status-battery-inner {
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      bottom: 2px;
+      width: 16px;
+      background: var(--success);
+      border-radius: 1px;
+    }
+
+    /* 顶部用户卡片 */
+    .header-section {
+      padding: 8px 20px 20px;
+    }
+
+    .user-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+    }
+
+    .user-text h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .user-text p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .notification-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid #EEE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .notification-btn:active {
+      transform: scale(0.95);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      background: var(--danger);
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    /* ETC卡片 */
+    .etc-card {
+      margin: 0 20px 20px;
+      background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4F46E5 100%);
+      border-radius: 24px;
+      padding: 24px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(79,70,229,0.35);
+    }
+
+    .etc-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    }
+
+    .etc-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(245,158,11,0.2) 0%, transparent 70%);
+    }
+
+    .etc-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .etc-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .etc-logo {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .etc-brand span {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .etc-type {
+      font-size: 11px;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .etc-card-middle {
+      position: relative;
+      z-index: 1;
+    }
+
+    .etc-plate {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .etc-plate-icon {
+      font-size: 20px;
+    }
+
+    .etc-number {
+      font-size: 14px;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+
+    .etc-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    .etc-stat {
+      text-align: center;
+    }
+
+    .etc-stat-value {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .etc-stat-label {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+
+    /* 快捷功能 */
+    .quick-actions {
+      display: flex;
+      gap: 12px;
+      margin: 0 20px 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .quick-action {
+      flex-shrink: 0;
+      width: 72px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .quick-action:active {
+      transform: scale(0.95);
+    }
+
+    .quick-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .quick-icon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .quick-icon.purple { background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%); box-shadow: 0 4px 16px rgba(139,92,246,0.3); }
+    .quick-icon.orange { background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%); box-shadow: 0 4px 16px rgba(245,158,11,0.3); }
+    .quick-icon.green { background: linear-gradient(135deg, #10B981 0%, #34D399 100%); box-shadow: 0 4px 16px rgba(16,185,129,0.3); }
+    .quick-icon.blue { background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); box-shadow: 0 4px 16px rgba(59,130,246,0.3); }
+    .quick-icon.red { background: linear-gradient(135deg, #EF4444 0%, #F87171 100%); box-shadow: 0 4px 16px rgba(239,68,68,0.3); }
+    .quick-icon.cyan { background: linear-gradient(135deg, #06B6D4 0%, #22D3EE 100%); box-shadow: 0 4px 16px rgba(6,182,212,0.3); }
+
+    .quick-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* 功能网格 */
+    .section {
+      padding: 0 20px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .section-more {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .function-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .function-item {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 20px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #F3F4F6;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .function-item:active {
+      transform: scale(0.96);
+    }
+
+    .function-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .function-item:hover::before {
+      transform: scaleX(1);
+    }
+
+    .function-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      position: relative;
+    }
+
+    .function-icon.bg-purple { background: #F5F3FF; }
+    .function-icon.bg-orange { background: #FEF3C7; }
+    .function-icon.bg-green { background: #D1FAE5; }
+    .function-icon.bg-blue { background: #DBEAFE; }
+    .function-icon.bg-red { background: #FEE2E2; }
+    .function-icon.bg-cyan { background: #CFFAFE; }
+    .function-icon.bg-pink { background: #FCE7F3; }
+    .function-icon.bg-yellow { background: #FEF9C3; }
+
+    .function-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* 活动卡片 */
+    .activity-section {
+      padding: 0 20px 20px;
+    }
+
+    .activity-card {
+      background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+      border-radius: 20px;
+      padding: 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(255,107,107,0.3);
+    }
+
+    .activity-card::before {
+      content: '🎁';
+      position: absolute;
+      right: -10px;
+      bottom: -10px;
+      font-size: 80px;
+      opacity: 0.2;
+    }
+
+    .activity-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .activity-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .activity-desc {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+
+    .activity-btn {
+      display: inline-block;
+      background: white;
+      color: #FF6B6B;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* 通行记录 */
+    .record-section {
+      padding: 0 20px 20px;
+    }
+
+    .record-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #F3F4F6;
+    }
+
+    .record-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .record-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .record-more {
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    .record-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .record-item:last-child {
+      border-bottom: none;
+    }
+
+    .record-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--success-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .record-info {
+      flex: 1;
+    }
+
+    .record-location {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .record-time {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .record-amount {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    /* 底部导航 */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.5);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0 28px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 22px;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .nav-item.active .nav-label {
+      font-weight: 700;
+    }
+
+    /* 占位 */
+    .spacer {
+      height: 100px;
+    }
+
+    /* 设计说明 */
+    .design-notes {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 40px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .design-notes h2 {
+      font-size: 28px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .design-notes h3 {
+      font-size: 20px;
+      margin: 32px 0 16px;
+    }
+
+    .design-notes ul {
+      padding-left: 20px;
+    }
+
+    .design-notes li {
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .feature-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    .feature-table th, .feature-table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #EEE;
+    }
+
+    .feature-table th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .feature-table tr:hover {
+      background: #F9FAFB;
+    }
+
+    /* 动画 */
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .phone-frame {
+      animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .etc-card {
+      animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .user-header, .quick-actions, .function-item, .activity-card, .record-card {
+      animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      animation-fill-mode: backwards;
+    }
+
+    .user-header { animation-delay: 0.1s; }
+    .quick-actions .quick-action:nth-child(1) { animation-delay: 0.15s; }
+    .quick-actions .quick-action:nth-child(2) { animation-delay: 0.2s; }
+    .quick-actions .quick-action:nth-child(3) { animation-delay: 0.25s; }
+    .quick-actions .quick-action:nth-child(4) { animation-delay: 0.3s; }
+    .quick-actions .quick-action:nth-child(5) { animation-delay: 0.35s; }
+
+    .function-item:nth-child(1) { animation-delay: 0.2s; }
+    .function-item:nth-child(2) { animation-delay: 0.25s; }
+    .function-item:nth-child(3) { animation-delay: 0.3s; }
+    .function-item:nth-child(4) { animation-delay: 0.35s; }
+    .function-item:nth-child(5) { animation-delay: 0.4s; }
+    .function-item:nth-child(6) { animation-delay: 0.45s; }
+    .function-item:nth-child(7) { animation-delay: 0.5s; }
+    .function-item:nth-child(8) { animation-delay: 0.55s; }
+    .function-item:nth-child(9) { animation-delay: 0.6s; }
+
+    .etc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(79,70,229,0.4);
+    }
+
+    .etc-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body>
+  <!-- 设计说明 -->
+  <div class="design-notes">
+    <h2>🚗 安徽ETC小程序 - 全新UI设计Demo</h2>
+    <p>参考江苏通行宝和ETC助手的优点，打造更时尚、交互更好的安徽ETC小程序</p>
+
+    <h3>📱 设计亮点</h3>
+    <table class="feature-table">
+      <tr>
+        <th>特性</th>
+        <th>描述</th>
+      </tr>
+      <tr>
+        <td>🎨 深色渐变ETC卡片</td>
+        <td>采用深邃蓝紫渐变，突出科技感与官方权威感</td>
+      </tr>
+      <tr>
+        <td>✨ 玻璃拟态效果</td>
+        <td>底部导航栏使用毛玻璃效果，时尚现代</td>
+      </tr>
+      <tr>
+        <td>🎯 快捷入口横向滑动</td>
+        <td>核心功能一键触达，支持滑动查看更多</td>
+      </tr>
+      <tr>
+        <td>💫 微交互反馈</td>
+        <td>所有可点元素都有按压反馈，体验流畅</td>
+      </tr>
+      <tr>
+        <td>🌈 彩色功能图标</td>
+        <td>每功能独立配色，视觉层次分明</td>
+      </tr>
+      <tr>
+        <td>📊 账户余额展示</td>
+        <td>ETC卡片上一目了然显示余额和本月消费</td>
+      </tr>
+      <tr>
+        <td>🔔 通知角标</td>
+        <td>消息中心实时提醒，不错过重要通知</td>
+      </tr>
+    </table>
+
+    <h3>🎯 功能对比</h3>
+    <table class="feature-table">
+      <tr>
+        <th>功能</th>
+        <th>原安徽ETC</th>
+        <th>新版设计</th>
+      </tr>
+      <tr>
+        <td>ETC卡片</td>
+        <td>普通样式</td>
+        <td>🎨 深色渐变+余额展示</td>
+      </tr>
+      <tr>
+        <td>功能入口</td>
+        <td>单调图标</td>
+        <td>🎯 彩色圆角+快捷入口</td>
+      </tr>
+      <tr>
+        <td>活动展示</td>
+        <td>文字公告</td>
+        <td>🎁 鲜艳活动卡片</td>
+      </tr>
+      <tr>
+        <td>通行记录</td>
+        <td>列表形式</td>
+        <td>📊 卡片式+金额高亮</td>
+      </tr>
+      <tr>
+        <td>导航栏</td>
+        <td>普通样式</td>
+        <td>✨ 玻璃拟态效果</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 手机Demo -->
+  <div class="phone-container">
+    <div class="phone-frame">
+      <!-- 状态栏 -->
+      <div class="status-bar">
+        <span class="status-time">9:30</span>
+        <div class="status-right">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3C7.95 3 4.21 4.34 1.2 6.6L3 9c2.48-1.65 5.88-2.76 9-2.76s6.52 1.11 9 2.76l1.8-2.4C19.79 4.34 16.05 3 12 3zm0 18c-4.05 0-7.79-1.34-10.8-3.6L1.2 15.6C4.21 13.34 7.95 12 12 12s7.79 1.34 10.8 3.6l1.8-2.4C19.79 16.66 16.05 18 12 18z"/>
+            <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+          </svg>
+          <div class="status-battery">
+            <div class="status-battery-inner"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 用户头部 -->
+      <div class="header-section">
+        <div class="user-header">
+          <div class="user-info">
+            <div class="user-avatar">👤</div>
+            <div class="user-text">
+              <h2>李先生</h2>
+              <p>152****8888</p>
+            </div>
+          </div>
+          <div class="notification-btn">
+            🔔
+            <span class="notification-badge"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ETC卡片 -->
+      <div class="etc-card">
+        <div class="etc-card-top">
+          <div class="etc-brand">
+            <div class="etc-logo">🚗</div>
+            <span>安徽ETC</span>
+          </div>
+          <span class="etc-type">记账卡</span>
+        </div>
+        <div class="etc-card-middle">
+          <div class="etc-plate">
+            <span class="etc-plate-icon">🚙</span>
+            皖A · 88888
+          </div>
+          <div class="etc-number">**** **** **** 5678</div>
+        </div>
+        <div class="etc-card-bottom">
+          <div class="etc-stat">
+            <div class="etc-stat-value">¥528.00</div>
+            <div class="etc-stat-label">账户余额</div>
+          </div>
+          <div class="etc-stat">
+            <div class="etc-stat-value">¥328.50</div>
+            <div class="etc-stat-label">本月消费</div>
+          </div>
+          <div class="etc-stat">
+            <div class="etc-stat-value">12次</div>
+            <div class="etc-stat-label">本月通行</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 快捷入口 -->
+      <div class="quick-actions">
+        <div class="quick-action">
+          <div class="quick-icon purple">⚡</div>
+          <span class="quick-label">设备升级</span>
+        </div>
+        <div class="quick-action">
+          <div class="quick-icon orange">💰</div>
+          <span class="quick-label">充值</span>
+        </div>
+        <div class="quick-action">
+          <div class="quick-icon green">🧾</div>
+          <span class="quick-label">开发票</span>
+        </div>
+        <div class="quick-action">
+          <div class="quick-icon blue">📱</div>
+          <span class="quick-label">ETC办理</span>
+        </div>
+        <div class="quick-action">
+          <div class="quick-icon red">🔧</div>
+          <span class="quick-label">设备检测</span>
+        </div>
+      </div>
+
+      <!-- 功能网格 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">全部服务</span>
+          <span class="section-more">更多 →</span>
+        </div>
+        <div class="function-grid">
+          <div class="function-item">
+            <div class="function-icon bg-purple">📋</div>
+            <span class="function-label">ETC办理</span>
+          </div>
+          <div class="function-item">
+            <div class="function-icon bg-orange">💳</div>
+            <span class="function-label">充值缴费</span>
+          </div>
+          <div class="function-item">
+            <div class="function-icon bg-green">🧾</div>
+            <span class="function-label">开发票</span>
+          </div>
+          <div class="function-item">
+            <div class="function-icon bg-blue">📊</div>
+            <span class="function-label">账单查询</span>
+          </div>
+          <div class="function-item">
+            <div class="function-icon bg-cyan">🗺️</div>
+            <span class="function-label">网点查询</span>
+          </div>
+          <div class="function-item">
+            <div class="function-icon bg-red">⚡</div>
+            <span class="function-label">设备升级</span>
+          </div>
+          <div class="function-item">
+            <div class="function-icon bg-pink">🔄</div>
+            <span class="function-label">ETC注销</span>
+          </div>
+          <div class="function-item">
+            <div class="function-icon bg-yellow">🎧</div>
+            <span class="function-label">客服中心</span>
+          </div>
+          <div class="function-item">
+            <div class="function-icon bg-blue">🚦</div>
+            <span class="function-label">路况查询</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 活动卡片 -->
+      <div class="activity-section">
+        <div class="activity-card">
+          <span class="activity-tag">限时活动</span>
+          <div class="activity-title">新客专享礼</div>
+          <div class="activity-desc">首次办理ETC，充值100送50</div>
+          <span class="activity-btn">立即参与 →</span>
+        </div>
+      </div>
+
+      <!-- 通行记录 -->
+      <div class="record-section">
+        <div class="record-card">
+          <div class="record-header">
+            <span class="record-title">今日通行</span>
+            <span class="record-more">查看全部 →</span>
+          </div>
+          <div class="record-item">
+            <div class="record-icon">✅</div>
+            <div class="record-info">
+              <div class="record-location">合肥绕城高速 - 肥东站</div>
+              <div class="record-time">今天 08:32</div>
+            </div>
+            <div class="record-amount">-¥15.00</div>
+          </div>
+          <div class="record-item">
+            <div class="record-icon">✅</div>
+            <div class="record-info">
+              <div class="record-location">京台高速 - 庐江站</div>
+              <div class="record-time">昨天 17:45</div>
+            </div>
+            <div class="record-amount">-¥45.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- 底部导航 -->
+      <div class="bottom-nav">
+        <div class="nav-item active">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">首页</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">服务</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">🧾</span>
+          <span class="nav-label">发票</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">我的</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

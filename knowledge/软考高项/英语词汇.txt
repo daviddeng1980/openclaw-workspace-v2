@@ -1,0 +1,4761 @@
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+
+英语知识
+根据考试要求以及项目管理日常工作需要，合格的信息系统项目管理师需掌握一定的英文阅读能力，因
+此，在历年考试中，本科目上午基础考试涉及了 5 分英语选择题，其实大家如果能够把题目意思读懂，那
+
+n
+c
+.
+pmp
+
+真的是送分题，但是，从历年情况来看，本块得分情况并不乐观，因为大家根本就把题目意思读不懂，建议
+
+n
+h
+c
+ww.
+
+大家在日常学习的时候，能够尽力多的记住一些专业术语，把课本上的一些单词记住。这部分没有特别好的
+复习方法，只有大家依靠平时的经验积累；其实掌握一些常用的词汇，还是可以答对很多题目的。有时可以
+
+w
+
+先看答案有没有熟悉的词汇，然后再猜一下题目大概问题的哪个领域的内容，很多是可以答对的。对英文题
+也不要轻言放弃，大家多练，多做，拿到 3 分以上不难。
+大家把下面所列的英文单词每天看一点，注意积累，这个不是一朝一夕所炼就的，如果在考试的时候全
+部选择一个 B 或者 C，可能得 1-2 分，在此建议考生还是尽量把题目稍微看下!实在不会的情况下考试可以
+自主选择蒙猜结合的方法；下表是历年考试英语题考点情况:
+
+年份
+
+类型
+
+技术类
+
+管理类
+
+17 年上
+
+2 分(云计算、大数据)
+
+3 分(质量保证、组织战略、生命周期)
+
+17 年下
+
+2 分(云计算、虚拟现实)
+
+3 分(范围确认、WBS 字典、关键路径)
+
+18 年上
+
+2 分(人工智能、区块链)
+
+3 分(范围管理、需求跟踪矩阵、质量管理)
+
+18 年下
+
+2 分(互联网、人工智能)
+
+3 分(范围确认、质量控制、类比估算)
+
+16 年上
+
+2 分(生命周期、开发方法)
+
+3 分(范围说明书、活动排序、进度计划)
+
+19 年上
+
+2 分(物联网、区块链)
+
+3 分(成本类型、挣值分析、风险类型)
+
+19 年下
+
+2 分(问题管理、服务设计)
+
+3 分(控制采购、WBS、风险应对)
+
+20 年下
+
+3 分(大数据、人工智能、信息安全)
+
+2 分(统计抽样、范围确认)
+
+21 年上
+
+2 分(边缘计算、区块链)
+
+3 分(项目集管理、风险流程、采购管理)
+
+21 年下
+
+2 分(云计算、区块链、安全管理系统)
+
+2 分(收集需求、规划质量管理)
+
+22 年上
+
+2 分(十四五规划、人工智能)
+
+3 分(责任分配矩阵、可研、项目经理权力)
+
+22 年下
+
+2 分(数据资产、大数据)
+
+3 分(集成管理、战略管理、干系人管理)
+
+23 年上
+
+3 分(自动驾驶、数字化转型、安全)
+
+2 分(活动持续时间估算、法规时间)
+
+越
+而
+卓
+京
+南
+
+一般来说必考 2-3 分关于新技术+10 大管理 49 个过程的英语单词，下面列举了考试中可能会涉及到的英
+文单词，希望大家注意积累。
+一、备考常见计算机技术词汇
+常考的新技术词汇: 【必须重点看，多看，必考 2 分】
+
+序号
+
+中文
+
+英文
+
+1
+
+云计算
+
+Cloud computing
+
+2
+
+云存储
+
+Cloud storage
+
+3
+
+云服务
+
+Cloud service
+1
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+4
+
+软件即服务
+
+SaaS
+
+5
+
+平台即服务
+
+PaaS
+
+6
+
+基础设施即服务
+
+laaS
+
+7
+
+虚拟资源
+
+8
+
+大数据
+
+9
+
+大数据特点
+
+10
+
+MapReduce
+
+11
+
+Hbase
+
+是一个分布式的，面向列的开源数据库
+
+12
+
+物联网
+
+Internet of things(loT)
+
+13
+
+感知层
+
+Sensing layer
+
+14
+
+网络层
+
+15
+
+应用层
+
+16
+
+传感器
+
+17
+
+嵌入式系统
+
+18
+
+互联网+
+
+19
+
+工业 4.0
+
+20
+
+信息物理系统
+
+21
+
+虚拟化
+
+Virtualization
+
+22
+
+人工智能
+
+Artificial intellingence
+
+23
+
+机器学习
+
+Machine learning
+
+24
+
+边缘计算
+
+Edge computing
+
+25
+
+区块链
+
+Blockchain
+
+26
+
+分布式的
+
+Distributed
+
+27
+
+数字分类帐本
+
+Digital ledger
+
+28
+
+网络共识
+
+Collusion of the network
+
+29
+
+可视化
+
+Visual
+
+30
+
+新型基础设施建设
+
+New infrastructure construction
+
+31
+
+北斗卫星导航系统
+
+Beidou Satellite Navigation System
+
+32
+
+健康码
+
+Health Code
+
+33
+
+数字货币
+
+Digital Currency
+
+34
+
+虚拟货币
+
+VRCCY(Virtual Reality Currency)
+
+35
+
+无人驾驶
+
+Driverless
+
+36
+
+5G
+
+w
+
+n
+c
+.
+pmp
+
+Virtual resources
+
+n
+h
+c
+ww.
+
+big data
+
+数据量大(Volume）、速度快(Velocity)、类型多（Variety)、
+Value(价值)、真实性(Veracity)
+是一种编程模型，用于大规模数据集的并行运算
+
+越
+而
+卓
+京
+南
+Network layer
+
+Application layer
+Sensors
+
+Embedded systems
+
+Internet+或 Internet plus
+Industry 4.0
+
+Cyber-physical System (CPS)
+
+5th-Generation
+2
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+37
+
+6G
+
+38
+
+工业互联网
+
+Industrial lnternet
+
+39
+
+时间敏感网络
+
+TSN
+
+40
+
+车联网
+
+41
+
+智能制造
+
+Intelligent Manufacturing,IM
+
+42
+
+数字化转型
+
+Digital Transformation
+
+43
+
+元宇宙
+
+w
+
+6-Generation
+
+n
+c
+.
+pmp
+
+Internet of Vehicles,IoV
+
+n
+h
+c
+ww.
+
+Metaverse
+
+44
+
+软件定义网络
+
+Software Defined Network,SDN
+
+45
+
+存储虚拟化
+
+Storage Virtualization
+
+46
+
+绿色存储
+
+Green Storage
+
+47
+
+用户和实体行为分析
+
+48
+
+网络安全态势感知
+
+49
+
+微机电系统
+
+50
+
+自然语言处理
+
+51
+
+虚拟现实
+
+52
+
+增强现实
+
+User and Entity Behavior Analytics,UEBA
+
+越
+而
+卓
+京
+南
+
+Network Security Situation Awarencss
+Micro-Electro-Mechanical Systems,MEMS
+Natural Language Processing,NLP
+Virual Reality,VR
+
+Augmented Reality,AR
+
+常考的技术词汇: 【了解看即可或者不看】
+
+序号
+
+中文
+
+英文
+
+1
+
+抽象
+
+Abstract
+
+2
+
+精确
+
+Accuracy
+
+3
+
+实现、完成
+
+Achieve
+
+4
+
+活动图
+
+5
+
+管理间子系统
+
+6
+
+非对称数字用户线路
+
+7
+
+聚合
+
+8
+
+美国国家标准协会
+
+ANSI American National Standards Institute
+
+9
+
+应用程序编程接口
+
+Apl Application Programming Interface
+
+10
+
+应用层
+
+11
+
+地址解析协议
+
+12
+
+评估
+
+13
+
+异步传输模式
+
+14
+
+属性
+
+Activity diagram
+Administrator Subsystem
+ADSL Asymmetric Digital Subscriber Line
+Aggregation
+
+Application Layer
+ARP Address Resolution Protocol
+Assesses
+ATM Asynchronous Transfer Mode
+Attribute
+3
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+15
+
+可用性
+
+Availability
+
+16
+
+避免
+
+Avoid
+
+17
+
+意识到
+
+Aware
+
+18
+
+浏览器/服务器 B/S
+
+19
+
+企业对企业 B2B
+
+Business To Business
+
+20
+
+企业对消费者 B2C
+
+Business To Customer
+
+21
+
+垂直干线子系统
+
+Backbone Subsystem
+
+22
+
+商业智能 BI
+
+Business Intelligence
+
+23
+
+网桥
+
+24
+
+企业系统规划 BSP
+
+Business System Planning
+
+25
+
+客户机/服务器 C/S
+
+Client/Server
+
+26
+
+消费者对消费者 C2C
+
+27
+
+认证授权
+
+28
+
+计算机辅助设计 CAD
+
+29
+
+日历
+
+30
+
+楼宇（建筑群）子系统
+
+31
+
+种类
+
+32
+
+码分多址 CDMA
+
+33
+
+挑战
+
+Challenge
+
+34
+
+类
+
+Class
+
+35
+
+类图
+
+Class diagram
+
+36
+
+云计算
+
+Cloud Computing
+
+37
+
+协作图
+
+Collaboration diagram
+
+38
+
+消息通信
+
+Communication
+
+39
+
+构件
+
+Component
+
+40
+
+构件图
+
+Component diagram
+
+41
+
+组合
+
+Composite
+
+42
+
+机密性
+
+Confidentiality
+
+43
+
+合并
+
+Consolidation
+
+44
+
+构造
+
+construct
+
+45
+
+容器
+
+Container
+
+46
+
+调节，协调
+
+Coordinated
+
+47
+
+w
+
+n
+h
+c
+ww.
+
+Bridge
+
+越
+而
+卓
+京
+南
+
+公共对象请求代理体系结构
+CORBA
+
+n
+c
+.
+pmp
+
+Browser/Server
+
+Customer To Customer
+
+Certification Authorization
+Computer—Aided Design
+Calendars
+
+Campus Backbone Subsystem
+Category
+Code Division Multiple Access
+
+Common Object Request Broker Architecture
+4
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+48
+
+相应的
+
+49
+
+客户关系管理 CRM
+
+Customer Relationship Management
+
+50
+
+直接连接存储 DAS
+
+Direct-Attached Storage
+
+51
+
+数据集市
+
+52
+
+数据挖掘
+
+Data Mining
+
+53
+
+数据仓库
+
+Data Warehouse
+
+数据库
+
+Database
+
+54
+
+w
+
+数据链路层
+
+56
+
+折现现金流 DCF
+
+Datalink Layer
+Discounted Cash Flow
+
+分布式构件对象模型
+DCOM
+
+n
+c
+.
+pmp
+
+Data Mart
+
+n
+h
+c
+ww.
+
+55
+
+57
+
+Corresponding
+
+Distributed Component Object Model
+
+越
+而
+卓
+京
+南
+
+58
+
+数据字典 DD
+
+Data Dictionary
+
+59
+
+数字数据网 DDN
+
+60
+
+分解的
+
+61
+
+明确的
+
+62
+
+依赖
+
+63
+
+部署图
+
+Deployment diagram
+
+64
+
+来源于
+
+Derived from
+
+65
+
+数据加密标准 DES
+
+66
+
+开发视图
+
+Development View
+
+67
+
+数据流图 DFD
+
+Data Flow Diagram
+
+68
+
+动态主机配置协议 DHCP
+
+69
+
+目录结构
+
+Directory structure
+
+70
+
+分布式计算
+
+Distributed Computing
+
+71
+
+决策支持系统 DSS
+
+Decision Support System
+
+72
+
+电子商务 EC
+
+Electronic commerce
+
+73
+
+电子数据交换
+
+EDIElectronic Data Interchange
+
+74
+
+颁布
+
+75
+
+设备间子系统
+
+76
+
+E-R 图或实体关系图
+
+E-REntity Relationship DiagramN
+
+77
+
+企业资源规划
+
+ERP Enterprise Resource Planning
+
+78
+
+特别，尤其
+
+Especially
+
+79
+
+基本的
+
+Essential
+
+80
+
+以太网
+
+Ethernet
+
+Digital Data Network
+Decomposed
+Definite
+
+Dependency
+
+Data Encryption Standard
+
+Dynamic Host Configuration Protocol
+
+Enactment
+Equipment Room Subsystem
+
+5
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+81
+
+演变型
+
+Evolutionary model
+
+82
+
+开发
+
+Exploit
+
+83
+
+可扩展性
+
+Extendibility
+
+84
+
+频分多址
+
+FDMA Frequency Division Multiple Access
+
+85
+
+可行性
+
+Feasibility
+
+86
+
+防火墙
+
+Firewall
+
+87
+
+预测，预报
+
+Forecast
+
+88
+
+文件传输协议 FTP
+
+File Transfer Protocol
+
+89
+
+光纤到楼 FTTB
+
+Fiber to The Building
+
+90
+
+光纤到路边 FTTC
+
+Fiber To The Curb
+
+91
+
+光纤到户 FTTH
+
+Fiber To The Home
+
+92
+
+光纤到远端接入点 FTTR
+
+93
+
+光纤到小区 FTTZ
+
+94
+
+函数、功能
+
+95
+
+功能性
+
+96
+
+基本（础）的
+
+97
+
+基金、储备
+
+98
+
+政府对企业 G2B
+
+Government to Business
+
+99
+
+政府对公众 G2C
+
+Government to Citizen
+
+100
+
+政府对公务员 G2E
+
+Government to Employee
+
+101
+
+政府部门之间 G2G
+
+Government to Government
+
+102
+
+网关
+
+Gateway
+
+103
+
+泛化
+
+Generalization
+
+104
+
+地理信息系统
+
+105
+
+图形用户界面 GUI
+
+106
+
+网格计算
+
+107
+
+高速率数字用户线路 HDSL
+
+High-speed Digital Subscriber Line
+
+108
+
+混合光纤同轴电缆网 HFC
+
+Hybrid Fiber—Coaxial
+
+109
+
+水平干线子系统
+
+110
+
+超文本标记语言 HTML
+
+Hypertext Markup Language
+
+111
+
+国际加密数据算法 IDEA
+
+International Data Encryption Algorithm
+
+112
+
+认同、确认、识别
+
+ldentifying
+
+113
+
+国际电工委员会 IEC
+
+International Electrotechnical Commission
+
+w
+
+n
+h
+c
+ww.
+
+n
+c
+.
+pmp
+
+越
+而
+卓
+京
+南
+
+Fiber To The Remote module
+Fiber To The Zone
+Function
+
+Functionality
+
+Fundamental
+Funding
+
+GIS Geographic Information System
+Graphical User Interface
+Grid Computing
+
+Horizontal Backbone Subsystem
+
+6
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+114
+
+电气电子工程师协会 IEEE
+
+115
+
+影响
+
+lmpact
+
+116
+
+个别地
+
+Individuals
+
+117
+
+信息安全
+
+Information Security
+
+118
+
+继承
+
+Inheritance
+
+119
+
+检查
+
+inspected in
+
+完整性
+
+Integrity
+
+调查
+
+Investigation
+
+122
+
+涉及
+
+Involves
+
+123
+
+物联网 IOT
+
+Internet of Things
+
+124
+
+协议安全性
+
+IPSec The Internet Protocol Security Internet
+
+125
+
+信息系统 IS
+
+126
+
+国际标准化组织 ISO
+
+127
+
+信息技术基础架构库 ITIL
+
+Information Technology Infrastructure Library
+
+128
+
+服务管理 ITSM
+
+Information Technology Service Management
+
+129
+
+国际电信联盟 ITU
+
+130
+
+局域网 LAN
+
+Local Area Network
+
+131
+
+逻辑视图
+
+Logic View
+
+132
+
+可维护性
+
+Maintainability
+
+133
+
+可衡量
+
+Measurable
+
+134
+
+消息
+
+Message
+
+135
+
+中间件
+
+Middleware
+
+136
+
+管理信息系统
+
+137
+
+可修改性
+
+Modifiability
+
+138
+
+模块视图
+
+Module View
+
+139
+
+物料需求计划 MRP
+
+Material Requirement Planning
+
+140
+
+制造资源计划 MRPII
+
+Manufacturing Resource Planning
+
+141
+
+网络附加存储 NAS
+
+Network Attached Storage
+
+142
+
+网络层
+
+Network Layer
+
+143
+
+不可否认性
+
+Non-Repudiation
+
+144
+
+数值的
+
+Numerical
+
+145
+
+对象
+
+Object
+
+146
+
+对象图
+
+Object diagram
+
+120
+121
+
+w
+
+Institute of Electrical and Electronics Engineers
+
+n
+h
+c
+ww.
+
+n
+c
+.
+pmp
+
+越
+而
+卓
+京
+南
+Information System
+
+International Organization for Standardization
+
+International Telecommunications Union
+
+MIS Management Information System
+
+7
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+147
+
+光学字符识别 OCR
+
+Optical Character Recognition
+
+148
+
+在线联机分析处理 OLAP
+
+On-Line Analytical Processing
+
+149
+
+联机事务处理系统 OLTP
+
+On-Line Transaction Processing
+
+150
+
+对象管理组织 OMG
+
+151
+
+面向对象分析方法 OOA
+
+Object-Oriented Analysis
+
+152
+
+面向对象设计 OOD
+
+Object-Oriented Design
+
+153
+
+面向对象编程 OOP
+
+Object Oriented Programming
+
+154
+
+开放式系统互联 OSI
+
+Open System Interconnect
+
+155
+
+综合布线系统 PDS
+
+Premises Distribution System
+
+156
+
+性能
+
+Performance
+
+157
+
+物理层
+
+Physical Layer
+
+158
+
+物理视图
+
+159
+
+公钥基础设施 PKI
+
+160
+
+授权管理基础设施 PMI
+
+161
+
+可移植性
+
+162
+
+点对点协议 PPTP
+
+163
+
+紧前活动
+
+Predecessor activity
+
+164
+
+初步的
+
+Preliminary
+
+165
+
+表示层
+
+Presentation Layer
+
+166
+
+进程
+
+Proceedings
+
+167
+
+采购
+
+Procurement
+
+168
+
+性能
+
+Property
+
+169
+
+原型
+
+Prototype
+
+170
+
+代理
+
+Proxy
+
+171
+
+独立冗余磁盘阵列 RAID
+
+172
+
+结构重组
+
+Reassemble
+
+173
+
+衰退
+
+Recession
+
+174
+
+和解
+
+Reconciliation
+
+175
+
+可靠性
+
+Reliability
+
+176
+
+可靠的
+
+Reliable
+
+177
+
+职责
+
+Responsibilities
+
+178
+
+修订
+
+Revised
+
+179
+
+射频识别 RFID
+
+w
+
+n
+c
+.
+pmp
+
+Object Management Group
+
+n
+h
+c
+ww.
+
+越
+而
+卓
+京
+南
+Physical View
+
+Public Key Infrastructure
+
+Privilege Management Infrastructure
+Portability
+
+Point to Point Tunneling Protocol
+
+Redundant Array of Independent Disk
+
+Radio Frequency ldentification
+8
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+180
+
+路由器
+
+181
+
+远程过程调用 RPC
+
+Remote Procedure Call
+
+182
+
+非对称加密算法 RSA
+
+由 Ron Rivest、Adi Shamirh 和 Len Adleman 三人创建
+
+183
+
+结构化分析方法 SA
+
+Structured Analisys
+
+184
+
+存储区域网络 SAN
+
+185
+
+场景
+
+w
+
+Router
+
+n
+h
+c
+ww.
+
+n
+c
+.
+pmp
+
+Storage Area Network
+Scenarios
+
+186
+
+供应链管理 SCM
+
+187
+
+安全性
+
+Security
+
+188
+
+序列图
+
+Sequence diagram
+
+189
+
+服务器
+
+Server
+
+190
+
+会话层
+
+Session Layer
+
+191
+
+面向服务的体系结构 SOA
+
+Service Oriented Architecture
+
+192
+
+简单对象访问协议 SOAP
+
+Simple Object Access Protocol
+
+193
+
+规范;明确说明;说明书
+
+194
+
+螺旋型
+
+195
+
+软件质量保证 SQA
+
+196
+
+状态图
+
+State diagram
+
+197
+
+后续活动
+
+Successor activity
+
+198
+
+交换机
+
+Switch
+
+199
+
+传输控制协议 TCP
+
+Transmission Control Protocol
+
+200
+
+时分多址 TDMA
+
+Time Division Multiple Access
+
+201
+
+技术，技能
+
+Technique
+
+202
+
+模版
+
+Template
+
+203
+
+临时的、暂时的
+
+Temporary
+
+204
+
+令牌环网
+
+Token King
+
+205
+
+公差
+
+Tolerance
+
+206
+
+事务处理系统 TPS
+
+207
+
+传输层
+
+208
+
+Supply Chain Management
+
+越
+而
+卓
+京
+南
+Specification
+Spiral model
+
+Software Quality Assurance
+
+Transaction process System
+Transport Layer
+
+通用描述、发现与集成服务 UDDI Universal Description，Discovery and Integration
+
+209
+
+用户数据报协议 UDP
+
+210
+
+统一建模语言
+
+211
+
+统一
+
+212
+
+统一资源定位器
+
+User Datagram Protocol
+UML Unified Modeling Language
+Unification
+URL Uniform Resource Locator
+9
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+213
+
+用例图
+
+214
+
+超高速数字用户环路 VDSL
+
+215
+
+病毒
+
+216
+
+虚拟专用网 VPN
+
+217
+
+广域网 WAN
+
+218
+
+瀑布模型
+
+w
+
+Use case diagram
+Very-high-bit-rate Digital Subscriber loop
+Virus
+
+n
+h
+c
+ww.
+
+219
+
+波分多址 WDMA
+
+220
+
+Web 服务
+
+Wide Area Network
+Waterfall model
+
+Wave Division Multiple Access
+Web Services
+
+221
+
+工作流管理系统 WFMS
+
+222
+
+工作区子系统
+
+223
+
+工作流
+
+224
+
+工作站
+
+225
+
+Web 服务描述语言 WSDL
+
+226
+
+可扩展标记语言 XML
+
+二、备考常见的项目管理词汇
+
+n
+c
+.
+pmp
+
+Virtual Private Network
+
+Workflow Management System
+Work Area Subsystem
+Work Flow
+
+越
+而
+卓
+京
+南
+Workstation
+
+Web Services Description Language
+Extensible Markup Language
+
+项目管理过程组、十大知识领域及 49 个过程和工具技术及输入输出的英语汇总表：
+1. 五大过程组
+
+序号
+
+中文
+
+英文（五大过程组）
+
+1
+
+启动过程组
+
+Initiating Process Group
+
+2
+
+规划过程组
+
+Planning Process Group
+
+3
+
+执行过程组
+
+Executing Process Group
+
+4
+
+监控过程组
+
+Monitoring and controlling Process Group
+
+5
+
+收尾过程组
+
+Closing Process Group
+
+2. 十大知识领域
+
+序号
+
+中文
+
+英文（十大知识领域）
+
+1
+
+项目整合管理
+
+Integration Management
+
+2
+
+项目范围管理
+
+Scope Management
+
+3
+
+项目进度管理
+
+Schedule Management
+
+4
+
+项目成本管理
+
+Cost Management
+
+5
+
+项目质量管理
+
+Quality Management
+
+6
+
+项目资源管理
+
+Resource Management
+
+7
+
+项目沟通管理
+
+Communications Management
+
+8
+
+项目风险管理
+
+Risk Management
+10
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+9
+
+项目采购管理
+
+Procurement Management
+
+10
+
+项目干系人管理
+
+Stakeholder Management
+
+3. 49 个过程
+
+n
+c
+.
+mp
+
+序号
+
+中文
+
+1
+
+制定项目章程
+
+2
+
+制定项目管理计划
+
+Develop Project Management Plan
+
+3
+
+指导与管理项目工作
+
+Direct and Manage Project Work
+
+4
+
+管理项目知识
+
+Manage Project knowledge
+
+5
+
+监控项目工作
+
+Monitor and Control Project Work
+
+6
+
+实施整体变更控制
+
+Perform Integrated Change Control
+
+7
+
+结束项目或阶段
+
+Close Project or Phase
+
+8
+
+规划范围管理
+
+9
+
+收集需求
+
+10
+
+定义范围
+
+11
+
+创建 WBS
+
+12
+
+确认范围
+
+13
+
+控制范围
+
+14
+
+规划进度管理
+
+15
+
+定义活动
+
+16
+
+排列活动顺序
+
+17
+
+估算活动持续时间
+
+18
+
+制定进度计划
+
+Develop Schedule
+
+19
+
+控制进度
+
+Control Schedule
+
+20
+
+规划成本管理
+
+21
+
+估算成本
+
+Estimate Costs
+
+22
+
+制定预算
+
+Determine Budget
+
+23
+
+控制成本
+
+Control Costs
+
+24
+
+规划质量管理
+
+25
+
+管理质量
+
+Management Quality
+
+26
+
+控制质量
+
+Control Quality
+
+27
+
+规划资源管理
+
+Plan Resource Management
+
+28
+
+估算活动资源
+
+Estimate Activity Resources
+
+29
+
+获取资源
+
+ww
+
+p
+n
+h
+w.c
+
+英文
+
+Develop Project Charter
+
+越
+而
+卓
+京
+南
+Plan Scope Management
+Collect Requirements
+Define Scope
+Create WBS
+
+Validate Scope
+Control Scope
+
+Plan Schedule Management
+Define Activities
+Sequence Activities
+Estimate Activity Durations
+
+Plan Cost Management
+
+Plan Quality Management
+
+Acquire Resources
+11
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+30
+
+建设团队
+
+Develop Team
+
+31
+
+管理团队
+
+Manage Team
+
+32
+
+控制资源
+
+Control Resources
+
+33
+
+规划沟通管理
+
+34
+
+管理沟通
+
+Manage Communications
+
+35
+
+监督沟通
+
+Monitor Communications
+
+36
+
+规划风险管理
+
+Plan Risk Management
+
+37
+
+识别风险
+
+w
+
+n
+c
+.
+pmp
+
+Plan Communications Management
+
+n
+h
+c
+ww.
+
+ldentify Risks
+
+38
+
+实施定性风险分析
+
+Perform Qualitative Risk Analysis
+
+39
+
+实施定量风险分析
+
+Perform Quantitative Risk Analysis
+
+40
+
+规划风险应对
+
+41
+
+实施风险应对
+
+42
+
+监督风险
+
+43
+
+规划采购管理
+
+44
+
+实施采购
+
+45
+
+控制采购
+
+46
+
+识别干系人
+
+47
+
+规划干系人管理
+
+Plan Stakeholder Management
+
+48
+
+管理干系人参与
+
+Manage Stakeholder Engagement
+
+49
+
+监督干系人参与
+
+Monitor Stakeholder Engagement
+
+Plan Risk Responses
+
+越
+而
+卓
+京
+南
+Implement Risk Responses
+
+Monitor Risks
+
+Plan Procurement Management
+Conduct Procurements
+Control Procurements
+ldentify Stakeholders
+
+4. 工具和技术汇总
+
+序
+号
+
+中文
+
+英文
+
+1
+
+专家判断
+
+Expert judgment
+
+2
+
+数据收集
+
+Data Gathering
+
+3
+
+头脑风暴
+
+Brainstorm
+
+4
+
+焦点小组
+
+Focus groups
+
+5
+
+访谈
+
+6
+
+人际关系与团队技能
+
+7
+
+冲突管理
+
+8
+
+引导
+
+9
+
+会议管理
+
+10
+
+会议
+
+Interviews
+Interpersonal and Team Skills
+Conflict management
+Facilitation
+Meetings Management
+Meetings
+12
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+11
+
+核对单
+
+12
+
+项目管理信息系统
+
+13
+
+知识管理
+
+Knowledge Management
+
+14
+
+信息管理
+
+Information Management
+
+15
+
+积极倾听
+
+Active Listening
+
+16
+
+领导力
+
+Leadership Skills
+
+17
+
+人际交往
+
+Networking
+
+18
+
+大局观
+
+Big Picture
+
+19
+
+数据分析
+
+Data Analytical
+
+20
+
+备选方案分析
+
+Alternative analysis
+
+21
+
+成本效益分析
+
+Cost-benefit analysis
+
+22
+
+挣值分析
+
+23
+
+根本原因分析
+
+24
+
+趋势分析
+
+25
+
+偏差分析
+
+26
+
+决策
+
+27
+
+变更控制工具
+
+Change control tools
+
+28
+
+识别配置项
+
+Identify Configuration Items
+
+29
+
+记录并报告配置项状态
+
+Records and reports the status of configuration items
+
+30
+
+进行配置项核实与审计
+
+Verify and audit configuration items
+
+31
+
+识别变更
+
+Identify changes
+
+32
+
+记录变更
+
+Changed record
+
+33
+
+做出变更决定
+
+34
+
+跟踪变更
+
+35
+
+投票
+
+36
+
+独裁型决策制定
+
+Authoritarian decision-making
+
+37
+
+多标准决策分析
+
+Multi-criteria decision analysis
+
+38
+
+文件分析
+
+Document analysis
+
+39
+
+回归分析
+
+Regression Analysis
+
+40
+
+问卷调查
+
+Questionnaires and surveys
+
+41
+
+标杆对照
+
+Benchmarking
+
+42
+
+数据表现
+
+Data Representation
+
+43
+
+亲和图
+
+Affinity Diagrams
+
+w
+
+Checklist
+Project management information system
+
+n
+h
+c
+ww.
+
+n
+c
+.
+pmp
+
+越
+而
+卓
+京
+南
+Earned Value analysis
+Root Cause Analysis
+Trend analysis
+
+Variance analysis
+Decision
+
+Make a change decision
+Track changes
+Vote
+
+13
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+44
+
+思维导图
+
+45
+
+名义小组技术
+
+Nominal Group Technique
+
+46
+
+观察和交谈
+
+observation and conversation
+
+47
+
+系统交互图
+
+Context diagrams
+
+48
+
+原型法
+
+Prototypes
+
+49
+
+产品分析
+
+Product analysis
+
+50
+
+分解
+
+Decomposition
+
+51
+
+检查
+
+Inspection
+
+52
+
+滚动式规划
+
+53
+
+紧前关系绘图法
+
+54
+
+箭线图法
+
+55
+
+确定和整合依赖关系
+
+56
+
+提前量和滞后量
+
+57
+
+强制性依赖关系
+
+58
+
+选择性依赖关系
+
+59
+
+外部依赖关系
+
+60
+
+内部依赖关系
+
+Internal Dependencies
+
+61
+
+类比估算
+
+Analogous estimating
+
+62
+
+参数估算
+
+Parametric estimating
+
+63
+
+三点估算
+
+Three-point estimating
+
+64
+
+自下而上估算
+
+Bottom-up estimating
+
+65
+
+储备分析
+
+66
+
+进度网络分析
+
+Schedule network analysis
+
+67
+
+关键路径法
+
+Critical path method
+
+68
+
+资源优化
+
+Resource optimization
+
+69
+
+资源平衡
+
+Resource Leveling
+
+70
+
+资源平滑
+
+Resource Smoothing
+
+71
+
+假设情景分析
+
+72
+
+模拟
+
+73
+
+进度压缩
+
+Schedule compression
+
+74
+
+快速跟进
+
+Fast Tracking
+
+75
+
+赶工
+
+76
+
+计划评审技术
+
+w
+
+Mind-Mapping
+
+n
+h
+c
+ww.
+
+n
+c
+.
+pmp
+
+Rolling wave planning
+Precedence diagramming method 卜(PDM)
+Arrow diagramming method (ADM)
+
+越
+而
+卓
+京
+南
+
+Identify and integrate dependencies
+Leads and lags
+
+Mandatory Dependency
+
+Discretionary Dependency
+External Dependency
+
+Reserve analysis
+
+What-If Scenario Analysis
+Simulation
+
+Crashing
+program evaluation and review technique
+14
+
+南京卓而越管理技术培训咨询有限公司
+全国免费咨询电话：400-8288-234
+77
+
+敏捷或适应型发布规划
+
+78
+
+迭代燃尽图
+
+Sprint Burn down Chart
+
+79
+
+绩效审查
+
+Performance Reviews
+
+80
+
+储备分析
+
+Reserve analysis
+
+81
+
+质量成本
+
+Cost of quality
+
+82
+
+成本汇总.
+
+Cost aggregation
+
+83
+
+历史信息审核
+
+Historical information audit
+
+84
+
+资金限制平衡
+
+Funding limit reconcilliation
+
+85
+
+融资
+
+86
+
+计划价值
+
+Planned Value
+
+87
+
+挣值
+
+Earned value
+
+88
+
+实际成本
+
+89
+
+进度偏差
+
+90
+
+成本偏差
+
+91
+
+进度绩效指数
+
+92
+
+成本绩效指数
+
+93
+
+图表
+
+chart
+
+94
+
+预测
+
+Forecast
+
+95
+
+完工尚需绩效指数
+
+96
+
+决策技术
+
+Decision-Making Techniques
+
+97
+
+流程图
+
+Flowchart
+
+98
+
+逻辑数据模型
+
+Logical Data Model
+
+99
+
+矩阵图
+
+Matrix Diagrams
+
+100
+
+测试与检查的规划
+
+101
+
+过程分析
+
+Process analysis
+
+102
+
+因果图
+
+Cause and Effect Diagram
+
+103
+
+直方图
+
+Histogram
+
+104
+
+散点图
+
+Scatter Diagram
+
+105
+
+审计
+
+Audits
+
+106
+
+面向 X 的设计
+
+107
+
+问题解决
+
+108
+
+质量改进方法
+
+109
+
+核查表
+
+w
+
+Agile or adaptive release planning
+
+n
+h
+c
+ww.
+
+n
+c
+.
+pmp
+
+Financing
+
+越
+而
+卓
+京
+南
+Actual Cost
+
+Schedule Variance
+Cost Variance
+
+Schedule Performance Index
+Cost Performance Index
+
+To-complete performance index(TCPI)
+
+Planning of tests and inspections
+
+Design for X
+problem solving
+Quality improvement methods
+Checksheets
+15
+
+本文由卓而越提供
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+110
+
+统计抽样
+
+111
+
+测试/产品评估
+
+112
+
+控制图
+
+113
+
+工作分解结构
+
+114
+
+组织分解结构
+
+Organizational Breakdown Structure(OBS)
+
+115
+
+资源分解结构
+
+Resource Breakdown Structure
+
+116
+
+组织理论
+
+Organizational theory
+
+117
+
+职能经理
+
+Functional Manager
+
+w
+
+Statistical sampling
+Test product evaluation
+Control Chart
+
+n
+h
+c
+ww.
+
+执行组织中的
+
+n
+c
+.
+pmp
+
+Work Breakdown Structure(WBS)
+
+Executes other project management teams in the
+
+118
+
+其他项目管理团队
+
+organization
+
+119
+
+外部组织和供应商
+
+External organizations and vendors
+
+120
+
+预分派
+
+121
+
+虚拟团队
+
+122
+
+集中办公
+
+123
+
+沟通技术
+
+124
+
+共享门户
+
+125
+
+视频会议
+
+Video conferencing
+
+126
+
+音频会议
+
+Audio conferencing
+
+127
+
+电子邮件/聊天软件
+
+Email chat software
+
+128
+
+影响力
+
+Influence
+
+129
+
+激励
+
+Incentive
+
+130
+
+谈判
+
+Negotiation
+
+131
+
+团队建设
+
+Team-building
+
+132
+
+认可与鼓励
+
+Recognition and rewards
+
+133
+
+培训
+
+134
+
+个人和团队评估
+
+135
+
+制定决策
+
+136
+
+情商
+
+Emotional Intelligence
+
+137
+
+影响
+
+Influence
+
+138
+
+沟通需求分析
+
+139
+
+沟通模型
+
+Communication models
+
+140
+
+沟通方法
+
+Communication methods
+
+141
+
+互动式沟通
+
+Interactive communication
+
+142
+
+推式沟通
+
+Push Communication
+
+越
+而
+卓
+京
+南
+Pre-assignment
+Virtual teams
+Colocation
+
+Communication technology
+Share the portal
+
+Training
+Individual and team assessments
+decision making
+
+Communication requirements analysis
+
+16
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+143
+
+拉式沟通
+
+144
+
+沟通风格评估
+
+145
+
+政策意识
+
+Policy awareness
+
+146
+
+文化意识
+
+cultural awareness
+
+147
+
+沟通技能
+
+Communication skills
+
+148
+
+项目报告
+
+Project paper
+
+149
+
+沟通胜任力
+
+Communication competence
+
+150
+
+反馈
+
+151
+
+非口头技能
+
+152
+
+演示
+
+Demo
+
+153
+
+核查单
+
+Checklist
+
+154
+
+假设条件和制约因素分析
+
+155
+
+SWOT 分析
+
+156
+
+提示清单
+
+157
+
+风险数据质量评估
+
+158
+
+风险概率和影响评估
+
+159
+
+风险分类
+
+160
+
+概率和影响矩阵
+
+Probability and impact matrix
+
+161
+
+不确定性表现形式
+
+Manifestations of uncertainty
+
+162
+
+敏感性分析
+
+Sensitivity Analysis
+
+163
+
+决策树分析
+
+Decision Tree Analysis
+
+164
+
+威胁应对策略
+
+Strategies for threats
+
+w
+
+Pull communication
+Communication Styles Assessment
+
+n
+h
+c
+ww.
+
+n
+c
+.
+pmp
+
+feedback
+Non-verbal skills
+
+越
+而
+卓
+京
+南
+
+Analysis of assumptions and constraints
+SWOT analysis
+Cue List
+
+Risk data quality assessment
+
+Risk probability and impact assessment
+Risk categorization
+
+165 上报、规避、转移、减轻、接受 Escalation、Avoid、Mitigate、Transfer、Accept
+166
+
+机会应对策略
+
+Strategies for chance
+
+167
+
+应急应对策略
+
+Contingent response strategies
+
+上报、开拓、 分享、提高、接
+
+Escalation、Exploit、Share、Enhance、Accept
+
+168
+
+受
+
+169
+
+整体项目风险应对策略
+
+Strategies for Overall project risks
+
+170
+
+技术绩效分析
+
+Technical performance Analysis
+
+171
+
+供方选择分析
+
+Supply-side selection analysis
+
+172
+
+最低成本
+
+Minimum cost
+
+173
+
+仅凭资质
+
+Qualifications alone
+
+174
+
+基于质量或技术方案得分
+
+175
+
+基于质量和成本
+
+Score based on quality or technical solutions
+Based on quality and cost
+17
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+176
+
+唯一来源
+
+Single-source source
+
+177
+
+固定预算
+
+Fixed budget
+
+178
+
+广告
+
+Advertising
+
+179
+
+投标人会议
+
+180
+
+索赔管理
+
+Claims administration
+
+181
+
+干系人分析
+
+Stakeholder analysis
+
+182
+
+权力利益方格
+
+Power interest square
+
+183
+
+干系人立方体
+
+Stake Cube
+
+184
+
+凸显模型
+
+Highlight the model
+
+185
+
+影响方向
+
+Influence direction
+
+186
+
+优先级排序
+
+Prioritization
+
+187
+
+干系人参与度评估矩阵
+
+188
+
+观察和交谈
+
+189
+
+基本原则
+
+w
+
+n
+h
+c
+ww.
+
+5. 输入输出汇总
+
+n
+c
+.
+pmp
+
+Bidder conference
+
+越
+而
+卓
+京
+南
+
+Stakeholder engagement assessment matrix
+observation and conversation
+Ground rules
+
+序号
+
+中文
+
+英文
+
+1
+
+立项管理文件
+
+2
+
+协议
+
+3
+
+事业环境因素
+
+Enterprise environmental factors
+
+4
+
+组织过程资产
+
+Organizational process assets
+
+5
+
+项目章程
+
+Project charter
+
+6
+
+假设日志
+
+Assumption Log
+
+7
+
+其他知识领域规划过程的输出
+
+8
+
+项目管理计划
+
+Project management plan
+
+9
+
+子管理计划
+
+Sub-management plan
+
+10
+
+基准
+
+11
+
+其他组件
+
+Other components
+
+12
+
+项目文件
+
+Project documents
+
+13
+
+批准的变更请求
+
+Approved change requests
+
+14
+
+需求跟踪矩阵
+
+Requirements traceability matrix
+
+15
+
+风险登记册
+
+Risk register
+
+16
+
+风险报告
+
+Risk Report
+
+17
+
+里程碑清单
+
+Milestone list
+
+Project management documents
+Agreements
+
+Output of the planning process for other knowledge areas
+
+baseline
+
+18
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+18
+
+项目进度计划
+
+Project schedule
+
+19
+
+项目沟通记录
+
+Project communications records
+
+20
+
+经验教训登记册
+
+Lessons Learned Register
+
+21
+
+变更日志
+
+22
+
+可交付成果
+
+Deliverables
+
+23
+
+工作绩效数据
+
+Work performance data
+
+24
+
+问题日志
+
+Issue log
+
+25
+
+变更请求
+
+Change Request
+
+26
+
+纠正措施
+
+Corrective Action
+
+27
+
+预防措施.
+
+Preventive Action
+
+28
+
+缺陷措施
+
+Defective Action
+
+29
+
+更新
+
+30
+
+活动清单
+
+31
+
+需求文件
+
+32
+
+干系人登记册
+
+33
+
+资源分解结构
+
+34
+
+项目团队派工单
+
+The project team dispatches work orders
+
+35
+
+供方选择标准
+
+Source selection criteria
+
+36
+
+人事管理制度
+
+Personnel management system
+
+37
+
+组织对沟通的要求
+
+38
+
+估算依据
+
+Basis of Estimates
+
+39
+
+成本预测
+
+Cost forecasts
+
+40
+
+进度预测
+
+Schedule forecasts
+
+41
+
+质量报告
+
+Quality Report
+
+42
+
+工作绩效信息
+
+Work performance information
+
+43
+
+工作绩效报告
+
+Work performance reports
+
+44
+
+变更需求
+
+Change Requirements
+
+45
+
+缺陷补救
+
+Defect Repair
+
+46
+
+变更管理计划
+
+Change management plan
+
+47
+
+配置管理计划
+
+Configuration Management Plan
+
+48
+
+范围基准
+
+Scope baseline
+
+49
+
+进度基准
+
+Schedule baseline
+
+50
+
+成本基准
+
+Cost baseline
+
+w
+
+n
+c
+.
+pmp
+
+Change log
+
+n
+h
+c
+ww.
+
+越
+而
+卓
+京
+南
+Update
+
+Activity list
+
+Requirements documentation
+Stakeholder register
+
+Resource breakdown structure
+
+The organization's requirements for communication
+
+19
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+51
+
+质量控制测量结果
+
+Quality control measurements
+
+52
+
+验收的可交付成果
+
+Accepted deliverables
+
+53
+
+采购文档
+
+54
+
+配置管理知识库
+
+55
+
+最终产品、服务或成果
+
+56
+
+项目最终报告
+
+Final report of the project
+
+57
+
+运营和支持文件
+
+Operations and support documentation
+
+58
+
+项目或阶段收尾文件
+
+59
+
+经验教训知识库
+
+Lessons Learned Repository
+
+60
+
+质量管理计划
+
+Quality management plan
+
+61
+
+项目生命周期描述
+
+Project lifecycle description
+
+62
+
+开发方法
+
+63
+
+范围管理计划
+
+64
+
+需求管理计划
+
+65
+
+干系人参与计划
+
+66
+
+业务需求
+
+67
+
+干系人需求
+
+Stakeholder Requirement
+
+68
+
+解决方案需求
+
+Solution Requirement
+
+69
+
+过渡和就绪需求
+
+Transition and readiness Requirement
+
+70
+
+项目需求
+
+Project Requirement
+
+71
+
+质量需求
+
+Quality Requirement
+
+72
+
+项目范围说明书
+
+Project scope statement
+
+73
+
+产品范围描述
+
+Product Scope Description
+
+74
+
+验收标准
+
+Acceptance Criteria
+
+75
+
+项目的除外责任
+
+Project Exclusions
+
+76
+
+规划包
+
+Planning Package
+
+77
+
+工作包
+
+Work Package
+
+78
+
+核实的可交付成果
+
+79
+
+绩效测量基准
+
+Performance Measurement Baseline(PMB)
+
+80
+
+进度管理计划
+
+Schedule Management Plan
+
+81
+
+项目进度模型
+
+Project schedule model
+
+82
+
+进度计划的发布和迭代长度
+
+83
+
+准确度
+
+w
+
+Procurement Documentation
+
+n
+c
+.
+pmp
+
+Configure the management Repository
+
+n
+h
+c
+ww.
+
+Final product, Service, or result
+
+Project or phase closure documents
+
+越
+而
+卓
+京
+南
+Development Approach
+
+Scope management plan
+
+Requirements management plan
+Stakeholder participate plan
+business Requirement
+
+Validated deliverables
+
+Release and iteration length of the schedule
+Accuracy
+20
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+84
+
+计量单位
+
+85
+
+工作分解结构
+
+86
+
+项目进度模型维护
+
+87
+
+控制临界值
+
+88
+
+绩效测量规则
+
+89
+
+报告格式
+
+Report format
+
+90
+
+活动属性
+
+Activity attributes
+
+91
+
+项目进度网络图
+
+92
+
+资源需求
+
+93
+
+资源分解结构
+
+94
+
+资源日历
+
+95
+
+持续时间估算
+
+96
+
+横道图
+
+97
+
+里程碑图
+
+98
+
+进度数据
+
+99
+
+项目日历
+
+100
+
+风险管理计划
+
+Risk management plan
+
+101
+
+成本管理计划
+
+Cost Management Plan
+
+102
+
+精确度
+
+103
+
+组织程序链接
+
+104
+
+成本估算
+
+105
+
+可行性研究文件
+
+Feasibility study documents
+
+106
+
+可行性研究报告
+
+Feasibility study report
+
+107
+
+项目评估报告
+
+Project evaluation report
+
+108
+
+项目资金需求
+
+Project funding requirements
+
+109
+
+质量测量指标
+
+Quality metrics
+
+110
+
+测试与评估文件
+
+Test and Evaluation Documents
+
+111
+
+资源管理计划
+
+Resource Management Plan
+
+112
+
+识别资源
+
+Identify the resource
+
+113
+
+获取资源
+
+Acquire Resources
+
+114
+
+角色与职责
+
+Roles and responsibilities
+
+115
+
+项目组织图
+
+Project Organization Chart
+
+116
+
+项目团队资源管理
+
+w
+
+Unit of measure
+Work Breakdown Structure(WBS)
+Project schedule model maintenance
+
+n
+c
+.
+pmp
+
+Control critical values
+
+n
+h
+c
+ww.
+
+Performance measurement rules
+
+Project schedule network diagrams
+Resource Requirement
+Resource breakdown structure
+Resource calendars
+
+越
+而
+卓
+京
+南
+Duration Estimates
+Bar Chart
+
+Milestone chart
+Schedule data
+
+Project calendars
+
+precision
+Organize program links
+Cost Estimates
+
+Project team resource management
+21
+
+南京卓而越管理技术培训咨询有限公司
+全国免费咨询电话：400-8288-234
+117
+
+团队建设
+
+Team building
+
+118
+
+认可计划
+
+Accreditation Program
+
+119
+
+团队章程
+
+Team Charter
+
+120
+
+资源需求
+
+Resource Requirements
+
+121
+
+采购管理计划
+
+Procurement Management Plan
+
+122
+
+物质资源分配单
+
+Material resource allocation sheet
+
+123
+
+团队绩效评价
+
+Team performance assessments
+
+124
+
+沟通管理计划
+
+Communications management plan
+
+125
+
+风险管理策略
+
+Risk management strategies
+
+126
+
+方法论
+
+Methodology
+
+127
+
+资金
+
+Funding
+
+128
+
+时间安排
+
+129
+
+风险类别
+
+130
+
+干系人风险偏好
+
+131
+
+风险概率和影响
+
+132
+
+跟踪
+
+133
+
+风险应对建议
+
+134
+
+总价合同
+
+135
+
+成本补偿合同
+
+136
+
+工料合同
+
+Time and Material Contract(T&M)
+
+137
+
+采购策略
+
+Procurement Strategy
+
+138
+
+交付方法
+
+Delivery method
+
+139
+
+合同支付类型
+
+140
+
+采购阶段
+
+141
+
+采购工作说明书
+
+142
+
+招标文件
+
+Bid Documents
+
+143
+
+信息邀请书
+
+Request for Information (RFI)
+
+144
+
+报价邀请书
+
+Request for Quotation (RFQ)
+
+145
+
+建议邀请书
+
+Request for Proposal(RFP)
+
+146
+
+自制或外购决策
+
+Make-or-buy decisions
+
+147
+
+独立成本估算
+
+Independent cost estimates
+
+148
+
+卖方建议书
+
+Seller Proposals
+
+149
+
+选定的卖方
+
+Selected sellers
+
+w
+
+n
+h
+c
+ww.
+
+n
+c
+.
+pmp
+
+越
+而
+卓
+京
+南
+Timing
+
+Risk Category
+
+Stakeholder risk appetite
+
+Risk probability and impact
+Traceability
+
+Risk response recommendations
+Fixed-Price Contract
+Cost-Reimbursable Contract
+
+Contract payment type
+Procurement phase
+Procurement statement of work
+
+22
+
+本文由卓而越提供
+
+南京卓而越管理技术培训咨询有限公司
+
+本文由卓而越提供
+
+全国免费咨询电话：400-8288-234
+150
+
+采购关闭
+
+151
+
+支付计划和请求
+
+Payment Schedules and Requests
+
+152
+
+卖方绩效评估文件
+
+Seller performance evaluation documents
+
+153
+
+预审合格卖方清单更新
+
+154
+
+采购档案
+
+Procurement dossier
+
+155
+
+身份信息
+
+Identity Information
+
+156
+
+干系人分类
+
+Stakeholder classification
+
+157
+
+评估信息
+
+Evaluate information
+
+158
+
+项目管理计划更新
+
+159
+
+项目文件更新
+
+160
+
+组织过程资产更新
+
+161
+
+事业环境因素更新
+
+162
+
+采购文档更新
+
+w
+
+Procurement is closed
+
+n
+c
+.
+pmp
+
+Pre-qualified seller list update
+
+n
+h
+c
+ww.
+
+Project management plan updates
+Project documents updates
+Organizational process assets updates
+
+越
+而
+卓
+京
+南
+
+Enterprise environmental factors updates
+Procurement Documentation updates
+
+23
+
+

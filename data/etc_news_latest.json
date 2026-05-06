@@ -1,0 +1,311 @@
+{
+  "抓取时间": "2026-03-18 13:21:46",
+  "成功数": 9,
+  "总数": 31,
+  "详情": [
+    {
+      "省份": "上海",
+      "发行方": "上海公共交通卡股份有限公司",
+      "官网": "https://www.sptcc.com/",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:08"
+    },
+    {
+      "省份": "山西",
+      "发行方": "山西省交通信息通信有限公司",
+      "官网": "http://www.sxgsetc.com",
+      "状态": 403,
+      "动态": {},
+      "抓取时间": "2026-03-18 13:20:08"
+    },
+    {
+      "省份": "北京",
+      "发行方": "北京速通科技有限公司",
+      "官网": "https://www.bjetc.cn",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:09"
+    },
+    {
+      "省份": "重庆",
+      "发行方": "重庆通渝科技有限公司",
+      "官网": "https://www.gs12122.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (7) Failed to connect to www.gs12122.com port 80 after 36 ms: Could not con"
+      },
+      "抓取时间": "2026-03-18 13:20:10"
+    },
+    {
+      "省份": "辽宁",
+      "发行方": "辽宁省高速公路运营管理有限责任公司",
+      "官网": "https://ln96199.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (6) Could not resolve host: ln96199.com. See https://curl.se/libcurl/c/libc"
+      },
+      "抓取时间": "2026-03-18 13:20:10"
+    },
+    {
+      "省份": "黑龙江",
+      "发行方": "黑龙江省交投高速公路运营管理有限公司",
+      "官网": "http://www.etchlj.com",
+      "状态": 502,
+      "动态": {},
+      "抓取时间": "2026-03-18 13:20:10"
+    },
+    {
+      "省份": "江苏",
+      "发行方": "江苏通行宝智慧交通科技股份有限公司",
+      "官网": "https://www.jstxb.com",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:10"
+    },
+    {
+      "省份": "浙江",
+      "发行方": "浙江高速公路智能收费运营服务有限公司",
+      "官网": "https://www.zjetc.net",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:10"
+    },
+    {
+      "省份": "福建",
+      "发行方": "福建省高速公路集团有限公司",
+      "官网": "http://fjetc.com",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:10"
+    },
+    {
+      "省份": "河北",
+      "发行方": "河北翼翔通电子科技有限公司",
+      "官网": "https://www.hebgsetc.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (60) SSL certificate problem: unable to get local issuer certificate. See h"
+      },
+      "抓取时间": "2026-03-18 13:20:10"
+    },
+    {
+      "省份": "山东",
+      "发行方": "山东高速信联科技股份有限公司",
+      "官网": "https://yyt.etcsd.com",
+      "状态": 503,
+      "动态": {},
+      "抓取时间": "2026-03-18 13:20:11"
+    },
+    {
+      "省份": "河南",
+      "发行方": "河南省视博电子股份有限公司",
+      "官网": "https://www.9618968.com",
+      "状态": "error",
+      "动态": {
+        "error": "'Selector' object has no attribute 'strip'"
+      },
+      "抓取时间": "2026-03-18 13:20:11"
+    },
+    {
+      "省份": "湖北",
+      "发行方": "湖北楚道数字交通科技有限公司",
+      "官网": "https://www.hbgsetc.com/#/",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:11"
+    },
+    {
+      "省份": "吉林",
+      "发行方": "吉林省吉通电子收费运营服务有限公司",
+      "官网": "https://www.jlems.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (6) Could not resolve host: www.jlems.com. See https://curl.se/libcurl/c/li"
+      },
+      "抓取时间": "2026-03-18 13:20:11"
+    },
+    {
+      "省份": "广东",
+      "发行方": "广东联合电子服务股份有限公司",
+      "官网": "https://www.96533.com",
+      "状态": "error",
+      "动态": {
+        "error": "'Selector' object has no attribute 'strip'"
+      },
+      "抓取时间": "2026-03-18 13:20:11"
+    },
+    {
+      "省份": "湖南",
+      "发行方": "湖南省高速公路联网收费管理有限公司",
+      "官网": "https://hngsetc.com",
+      "状态": "error",
+      "动态": {
+        "error": "'Selector' object has no attribute 'strip'"
+      },
+      "抓取时间": "2026-03-18 13:20:11"
+    },
+    {
+      "省份": "四川",
+      "发行方": "四川智能交通系统管理有限责任公司",
+      "官网": "https://www.its-sc.com.cn",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:12"
+    },
+    {
+      "省份": "安徽",
+      "发行方": "安徽交通数智科技有限公司",
+      "官网": "https://www.ahetc.cn",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (6) Could not resolve host: www.ahetc.cn. See https://curl.se/libcurl/c/lib"
+      },
+      "抓取时间": "2026-03-18 13:20:12"
+    },
+    {
+      "省份": "海南",
+      "发行方": "海南省交通投资控股有限公司",
+      "官网": "https://www.hainetc.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (6) Could not resolve host: www.hainetc.com. See https://curl.se/libcurl/c/"
+      },
+      "抓取时间": "2026-03-18 13:20:13"
+    },
+    {
+      "省份": "陕西",
+      "发行方": "陕西高速公路电子收费有限公司",
+      "官网": "https://www.etcsx.com",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:14"
+    },
+    {
+      "省份": "贵州",
+      "发行方": "贵州黔通智联科技股份有限公司",
+      "官网": "https://www.gzecc.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (6) Could not resolve host: www.gzecc.com. See https://curl.se/libcurl/c/li"
+      },
+      "抓取时间": "2026-03-18 13:20:14"
+    },
+    {
+      "省份": "云南",
+      "发行方": "云南公路联网收费管理有限公司",
+      "官网": "https://www.ynetc.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (6) Could not resolve host: www.ynetc.com. See https://curl.se/libcurl/c/li"
+      },
+      "抓取时间": "2026-03-18 13:20:14"
+    },
+    {
+      "省份": "内蒙古",
+      "发行方": "内蒙古畅捷高速公路联网收费结算有限公司",
+      "官网": "https://www.nmetc.com.cn",
+      "状态": "error",
+      "动态": {
+        "error": "'Selector' object has no attribute 'strip'"
+      },
+      "抓取时间": "2026-03-18 13:20:14"
+    },
+    {
+      "省份": "广西",
+      "发行方": "广西捷通高速科技有限公司",
+      "官网": "https://www.gxetc.com.cn",
+      "状态": 200,
+      "动态": {
+        "titles": []
+      },
+      "抓取时间": "2026-03-18 13:20:14"
+    },
+    {
+      "省份": "西藏",
+      "发行方": "西藏招商交建电子信息有限公司",
+      "官网": "https://etc.cmet1965.com",
+      "状态": "error",
+      "动态": {
+        "error": "'Selector' object has no attribute 'strip'"
+      },
+      "抓取时间": "2026-03-18 13:20:15"
+    },
+    {
+      "省份": "青海",
+      "发行方": "青海省交通控股集团有限公司",
+      "官网": "https://www.qhjk.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (6) Could not resolve host: www.qhjk.com. See https://curl.se/libcurl/c/lib"
+      },
+      "抓取时间": "2026-03-18 13:20:16"
+    },
+    {
+      "省份": "宁夏",
+      "发行方": "宁夏公路联网收费清分结算中心",
+      "官网": "https://www.nxetc.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (6) Could not resolve host: www.nxetc.com. See https://curl.se/libcurl/c/li"
+      },
+      "抓取时间": "2026-03-18 13:20:17"
+    },
+    {
+      "省份": "新疆",
+      "发行方": "新疆交通投资有限责任公司",
+      "官网": "https://www.xjjt.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (7) Failed to connect to www.xjjt.com port 443 after 0 ms: Could not connec"
+      },
+      "抓取时间": "2026-03-18 13:20:18"
+    },
+    {
+      "省份": "天津",
+      "发行方": "天津高速路网运营管理有限公司",
+      "官网": "https://www.tjgaosu.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (28) Connection timed out after 30002 milliseconds. See https://curl.se/lib"
+      },
+      "抓取时间": "2026-03-18 13:21:39"
+    },
+    {
+      "省份": "江西",
+      "发行方": "江西省高速公路联网管理中心",
+      "官网": "https://etcgtb.jxjt.gov.cn",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (28) Connection timed out after 30002 milliseconds. See https://curl.se/lib"
+      },
+      "抓取时间": "2026-03-18 13:21:42"
+    },
+    {
+      "省份": "甘肃",
+      "发行方": "甘肃省高速公路运营服务中心",
+      "官网": "https://www.gsgs.com",
+      "状态": "error",
+      "动态": {
+        "error": "Failed to perform, curl: (28) Connection timed out after 30002 milliseconds. See https://curl.se/lib"
+      },
+      "抓取时间": "2026-03-18 13:21:46"
+    }
+  ]
+}

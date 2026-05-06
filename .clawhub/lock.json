@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "skills": {
+    "tavily-search": {
+      "version": "1.0.0",
+      "installedAt": 1773927211887
+    },
+    "summarize": {
+      "version": "1.0.0",
+      "installedAt": 1773927212623
+    },
+    "agent-browser": {
+      "version": "0.2.0",
+      "installedAt": 1773927213408
+    },
+    "find-skills": {
+      "version": "0.1.0",
+      "installedAt": 1773927214242
+    },
+    "github": {
+      "version": "1.0.0",
+      "installedAt": 1773927214931
+    },
+    "obsidian": {
+      "version": "1.0.0",
+      "installedAt": 1773927215701
+    },
+    "weather": {
+      "version": "1.0.0",
+      "installedAt": 1773927216374
+    },
+    "tencentcloud-lighthouse-skill": {
+      "version": "1.0.0",
+      "installedAt": 1772979775049
+    },
+    "tencent-docs": {
+      "version": "1.0.4",
+      "installedAt": 1772979777037
+    },
+    "tencent-cos-skill": {
+      "version": "1.0.6",
+      "installedAt": 1772979779532
+    },
+    "speech-recognition": {
+      "version": "1.0.1",
+      "installedAt": 1773060330907
+    },
+    "xiaoye-voice": {
+      "version": "1.0.0",
+      "installedAt": 1773060331699
+    },
+    "whisper-stt": {
+      "version": "1.0.0",
+      "installedAt": 1773060822551
+    },
+    "faster-whisper-local-service": {
+      "version": "0.2.0",
+      "installedAt": 1773061326762
+    },
+    "faster-whisper-transcribe": {
+      "version": "1.0.0",
+      "installedAt": 1773061339288
+    },
+    "edge-tts-uvx": {
+      "version": "1.0.0",
+      "installedAt": 1773062368251
+    },
+    "browser-smooth": {
+      "version": "0.1.0",
+      "installedAt": 1773063342807
+    },
+    "browser-use": {
+      "version": "1.0.2",
+      "installedAt": 1773063533830
+    },
+    "knowledge": {
+      "version": "1.0.0",
+      "installedAt": 1773064877173
+    },
+    "email-sender": {
+      "version": "1.0.2",
+      "installedAt": 1773067710985
+    },
+    "ai-ppt-maker": {
+      "version": "1.0.0",
+      "installedAt": 1773207898722
+    },
+    "self-improving-agent-cn": {
+      "version": "1.0.0",
+      "installedAt": 1773208422731
+    },
+    "skill-creator": {
+      "version": "0.1.0",
+      "installedAt": 1773278765005
+    },
+    "mcp": {
+      "version": "",
+      "installedAt": 1773278765891
+    },
+    "pls-audit-website": {
+      "version": "1.0.0",
+      "installedAt": 1773278767057
+    },
+    "frontend-design": {
+      "version": "1.0.0",
+      "installedAt": 1773278767777
+    },
+    "pptx-2": {
+      "version": "0.1.1",
+      "installedAt": 1773278768881
+    },
+    "vercel-deploy": {
+      "version": "1.0.0",
+      "installedAt": 1773283097199
+    },
+    "security-auditor": {
+      "version": "1.0.0",
+      "installedAt": 1773283156519
+    },
+    "skill-vetter": {
+      "version": "1.0.0",
+      "installedAt": 1774791197127
+    },
+    "web-tools-guide": {
+      "version": "1.0.2",
+      "installedAt": 1777910279245
+    },
+    "game-developer-skill": {
+      "version": "1.0.0",
+      "installedAt": 1777910523380
+    }
+  }
+}

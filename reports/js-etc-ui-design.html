@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>江苏通行宝 - UI设计参考</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1A73E8;
+      --primary-dark: #1557B0;
+      --primary-light: #E8F0FE;
+      --accent: #FF6B35;
+      --accent-gradient: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 100%);
+      --success: #34A853;
+      --warning: #FBBC04;
+      --danger: #EA4335;
+      --text-primary: #1F1F1F;
+      --text-secondary: #5F6368;
+      --text-tertiary: #9AA0A6;
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8F9FA;
+      --bg-card: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* 模拟手机容器 */
+    .phone-frame {
+      width: 375px;
+      min-height: 812px;
+      background: var(--bg-primary);
+      border-radius: 40px;
+      box-shadow: var(--shadow-lg);
+      margin: 40px auto;
+      overflow: hidden;
+      position: relative;
+      border: 8px solid #1F1F1F;
+    }
+
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 24px;
+      background: #1F1F1F;
+      border-radius: 20px;
+      z-index: 100;
+    }
+
+    /* 状态栏 */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 44px 20px 12px;
+      background: linear-gradient(180deg, rgba(26,115,232,0.05) 0%, transparent 100%);
+    }
+
+    .status-time {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .status-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* 顶部卡片 */
+    .header-card {
+      background: var(--accent-gradient);
+      margin: 12px 16px;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+
+    .header-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 120px;
+      height: 120px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .welcome-text {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .user-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .etc-card-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+    }
+
+    .etc-icon {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .etc-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .etc-info p {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    /* 功能网格 */
+    .section {
+      padding: 20px 16px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 3px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .function-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .function-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .function-item:active {
+      transform: scale(0.95);
+    }
+
+    .function-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--primary-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      position: relative;
+    }
+
+    .function-icon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%);
+    }
+
+    .function-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* 快捷入口 */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0 16px;
+    }
+
+    .quick-action {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-action:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .quick-action.highlight {
+      background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+      border: 1px solid #81C784;
+    }
+
+    .quick-action-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .quick-action.highlight .quick-action-icon {
+      background: var(--success);
+    }
+
+    .quick-action-text h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .quick-action-text p {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    /* 公告卡片 */
+    .notice-card {
+      margin: 20px 16px;
+      background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border-left: 4px solid var(--warning);
+    }
+
+    .notice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .notice-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-tag {
+      font-size: 10px;
+      background: var(--danger);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .notice-content {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* 底部导航 */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-primary);
+      border-top: 1px solid #EEE;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0 24px;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 22px;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      color: var(--text-tertiary);
+    }
+
+    .nav-item.active .nav-label {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* 设计说明 */
+    .design-notes {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 40px;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .design-notes h2 {
+      font-size: 24px;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    .design-notes h3 {
+      font-size: 18px;
+      margin: 24px 0 12px;
+      color: var(--text-primary);
+    }
+
+    .design-notes ul {
+      padding-left: 20px;
+    }
+
+    .design-notes li {
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    .color-palette {
+      display: flex;
+      gap: 12px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 60px;
+      text-align: center;
+    }
+
+    .color-swatch div {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .color-swatch span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* 动画 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .phone-frame {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .function-item {
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .function-item:nth-child(1) { animation-delay: 0.1s; }
+    .function-item:nth-child(2) { animation-delay: 0.15s; }
+    .function-item:nth-child(3) { animation-delay: 0.2s; }
+    .function-item:nth-child(4) { animation-delay: 0.25s; }
+    .function-item:nth-child(5) { animation-delay: 0.3s; }
+    .function-item:nth-child(6) { animation-delay: 0.35s; }
+    .function-item:nth-child(7) { animation-delay: 0.4s; }
+    .function-item:nth-child(8) { animation-delay: 0.45s; }
+
+    .header-card {
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    .quick-action {
+      animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .quick-action:nth-child(1) { animation-delay: 0.3s; }
+    .quick-action:nth-child(2) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+  <!-- 手机框架 -->
+  <div class="phone-frame">
+    <!-- 状态栏 -->
+    <div class="status-bar">
+      <span class="status-time">9:30</span>
+      <div class="status-icons">
+        <svg class="status-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/>
+        </svg>
+        <svg class="status-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2 17h20v2H2zm1.15-4.05L4 11.47l.85 1.48 1.3-.75-.85-1.48H7v-1.5H5.3l.85-1.47L4.85 7 4 8.47 3.15 7l-1.3.75.85 1.47H1v1.5h1.7l-.85 1.48 1.3.75zm13.7 0l.85-1.48 1.3.75-.85 1.48H20v-1.5h-1.7l.85-1.47-1.3-.75-.85 1.47-.85-1.47-1.3.75.85 1.48H13v1.5h1.7l-.85 1.48 1.3.75.85-1.48zM9 9c0-1.1.9-2 2-2s2 .9 2 2h-4z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 顶部欢迎卡片 -->
+    <div class="header-card">
+      <p class="welcome-text">您好，欢迎回来</p>
+      <h1 class="user-name">张先生</h1>
+      <div class="etc-card-preview">
+        <div class="etc-icon">🚗</div>
+        <div class="etc-info">
+          <h4>苏通卡 · 记账卡</h4>
+          <p>车牌：苏A · ***8</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 功能入口 -->
+    <div class="section">
+      <h3 class="section-title">常用功能</h3>
+      <div class="function-grid">
+        <div class="function-item">
+          <div class="function-icon">📋</div>
+          <span class="function-label">ETC办理</span>
+        </div>
+        <div class="function-item">
+          <div class="function-icon">💳</div>
+          <span class="function-label">充值缴费</span>
+        </div>
+        <div class="function-item">
+          <div class="function-icon">🧾</div>
+          <span class="function-label">开发票</span>
+        </div>
+        <div class="function-item">
+          <div class="function-icon">📊</div>
+          <span class="function-label">账单查询</span>
+        </div>
+        <div class="function-item">
+          <div class="function-icon">🗺️</div>
+          <span class="function-label">网点查询</span>
+        </div>
+        <div class="function-item">
+          <div class="function-icon">⚡</div>
+          <span class="function-label">设备升级</span>
+        </div>
+        <div class="function-item">
+          <div class="function-icon">🔄</div>
+          <span class="function-label">ETC注销</span>
+        </div>
+        <div class="function-item">
+          <div class="function-icon">🎧</div>
+          <span class="function-label">客服咨询</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快捷入口 -->
+    <div class="section">
+      <h3 class="section-title">快捷入口</h3>
+      <div class="quick-actions">
+        <div class="quick-action highlight">
+          <div class="quick-action-icon">⚡</div>
+          <div class="quick-action-text">
+            <h4>设备升级</h4>
+            <p>第三代隐藏式ETC</p>
+          </div>
+        </div>
+        <div class="quick-action">
+          <div class="quick-action-icon">💰</div>
+          <div class="quick-action-text">
+            <h4>数字人民币</h4>
+            <p>充值享优惠</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 公告 -->
+    <div class="notice-card">
+      <div class="notice-header">
+        <span class="notice-title">📢 系统公告</span>
+        <span class="notice-tag">NEW</span>
+      </div>
+      <p class="notice-content">即日起至3月31日，使用数字人民币充值ETC，满100元减10元！数量有限，先到先得。</p>
+    </div>
+
+    <!-- 底部占位 -->
+    <div style="height: 80px;"></div>
+  </div>
+
+  <!-- 设计说明 -->
+  <div class="design-notes">
+    <h2>🎨 江苏通行宝小程序 - UI设计参考</h2>
+    
+    <h3>设计理念</h3>
+    <ul>
+      <li><strong>风格</strong>：现代简约 + 活力橙色点缀，符合交通出行类产品的清爽感</li>
+      <li><strong>配色</strong>：主色蓝色（信任）+ 橙色（活力）+ 绿色（优惠）</li>
+      <li><strong>布局</strong>：卡片式设计，信息层次分明，操作路径清晰</li>
+      <li><strong>动效</strong>：页面加载淡入动画，提升流畅感</li>
+    </ul>
+
+    <h3>色彩规范</h3>
+    <div class="color-palette">
+      <div class="color-swatch">
+        <div style="background: #1A73E8;"></div>
+        <span>主色蓝</span>
+      </div>
+      <div class="color-swatch">
+        <div style="background: #FF6B35;"></div>
+        <span>活力橙</span>
+      </div>
+      <div class="color-swatch">
+        <div style="background: #34A853;"></div>
+        <span>成功绿</span>
+      </div>
+      <div class="color-swatch">
+        <div style="background: #FBBC04;"></div>
+        <span>警示黄</span>
+      </div>
+      <div class="color-swatch">
+        <div style="background: #EA4335;"></div>
+        <span>错误红</span>
+      </div>
+    </div>
+
+    <h3>页面结构</h3>
+    <ul>
+      <li><strong>顶部</strong>：用户欢迎信息 + ETC卡片展示（增强身份认同感）</li>
+      <li><strong>功能区</strong>：8宫格布局，常用功能一目了然</li>
+      <li><strong>快捷入口</strong>：突出营销活动（设备升级、数字人民币优惠）</li>
+      <li><strong>公告区</strong>：重要通知及时触达</li>
+    </ul>
+
+    <h3>交互细节</h3>
+    <ul>
+      <li>卡片点击有按压反馈（scale 0.95）</li>
+      <li>重要功能用渐变背景突出</li>
+      <li>新活动用 "NEW" 标签提醒</li>
+      <li>底部Tab导航固定，操作路径最短</li>
+    </ul>
+  </div>
+</body>
+</html>

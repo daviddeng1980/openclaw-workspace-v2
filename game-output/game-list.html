@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>游戏中心</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0f23;
+      --bg-card: #1a1a2e;
+      --accent-pink: #ff2e63;
+      --accent-green: #08d9d6;
+      --accent-yellow: #f9ed69;
+      --accent-purple: #a855f7;
+      --text-light: #eaeaea;
+      --text-muted: #888;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      background-image: 
+        radial-gradient(ellipse at 20% 20%, rgba(168,85,247,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(255,46,99,0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(8,217,214,0.05) 0%, transparent 70%);
+      font-family: 'Noto Sans SC', sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-pink), var(--accent-yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* 游戏列表 */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-pink);
+      box-shadow: 0 10px 30px rgba(255,46,99,0.3);
+    }
+
+    .game-preview {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-preview::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 50%, var(--bg-card) 100%);
+    }
+
+    .game-preview.squid {
+      background: linear-gradient(135deg, #ff2e63 0%, #252a34 100%);
+    }
+
+    .game-preview.water {
+      background: linear-gradient(135deg, #4cc9f0 0%, #0f3460 100%);
+    }
+
+    .game-preview.puzzle {
+      background: linear-gradient(135deg, #f9ed69 0%, #f08a5d 100%);
+    }
+
+    .game-preview.coming {
+      background: linear-gradient(135deg, #a855f7 0%, #1a1a2e 100%);
+    }
+
+    .game-icon {
+      position: relative;
+      z-index: 1;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .game-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-hot {
+      background: var(--accent-pink);
+      color: white;
+    }
+
+    .badge-new {
+      background: var(--accent-green);
+      color: #000;
+    }
+
+    .badge-beta {
+      background: var(--accent-yellow);
+      color: #000;
+    }
+
+    .game-info {
+      padding: 15px;
+    }
+
+    .game-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .game-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .game-meta {
+      display: flex;
+      gap: 15px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .game-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .game-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* 弹窗 */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      border: 2px solid var(--accent-pink);
+      box-shadow: 0 0 50px rgba(255,46,99,0.3);
+    }
+
+    .modal-header {
+      padding: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .detail-section {
+      margin-bottom: 20px;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: var(--accent-green);
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .detail-text {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .play-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--accent-pink), #e94560);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255,46,99,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎮 游戏中心</h1>
+      <p class="subtitle">选择一个游戏开始玩吧</p>
+    </div>
+
+    <div class="games-grid" id="gamesGrid">
+      <!-- 游戏卡片由JS生成 -->
+    </div>
+  </div>
+
+  <!-- 游戏详情弹窗 -->
+  <div class="modal" id="gameModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">游戏详情</span>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- 内容由JS生成 -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 游戏数据
+    const games = [
+      {
+        id: 'squid-water',
+        name: '鱿鱼游戏-偷水大作战',
+        icon: '🦑',
+        preview: 'squid',
+        badge: 'hot',
+        badgeText: '热门',
+        desc: '3D立体视觉效果，鱿鱼游戏风格。躲避守卫，偷满水缸获胜！',
+        tags: ['动作', '挑战', '3D效果'],
+        players: '单人对战',
+        level: '困难',
+        intro: '你是鱿鱼游戏的参与者，需要在守卫睡觉时偷偷取水。水缸需要30桶水才能获胜，但守卫会随机醒来，醒来时不能移动否则会被淘汰！',
+        features: [
+          '🦑 鱿鱼游戏视觉风格',
+          '🎯 3D立体效果',
+          '⏰ 完全随机的守卫醒睡时间',
+          '💧 需要30桶水才能获胜'
+        ],
+        path: 'squid-game-water-thief.html'
+      },
+      {
+        id: 'photo-puzzle',
+        name: '照片拼图',
+        icon: '🖼️',
+        preview: 'puzzle',
+        badge: 'new',
+        badgeText: 'NEW',
+        desc: '上传自己的照片，生成拼图游戏！支持多种难度',
+        tags: ['益智', '创意', '自定义'],
+        players: '单人',
+        level: '可调',
+        intro: '选择一张本地照片，游戏会将其分割成若干小块并打乱顺序。玩家需要通过移动方块还原完整图片。支持3x3、4x4、5x5多种难度！',
+        features: [
+          '📷 上传自己的照片',
+          '🧩 多种难度选择',
+          '🎯 记忆力挑战',
+          '📱 支持手机操作'
+        ],
+        path: 'photo-puzzle/index-v2.html'
+      },
+      {
+        id: 'coming-soon',
+        name: '更多游戏开发中...',
+        icon: '🚀',
+        preview: 'coming',
+        badge: null,
+        badgeText: '',
+        desc: '更多有趣的游戏正在开发中，敬请期待！',
+        tags: ['即将上线'],
+        players: '-',
+        level: '-',
+        intro: '正在开发更多有趣的小游戏，包括：\n- 跑酷类游戏\n- 记忆游戏\n- 益智问答\n- 卡牌对战\n\n敬请期待！',
+        features: [],
+        path: null
+      }
+    ];
+
+    // 渲染游戏列表
+    function renderGames() {
+      const grid = document.getElementById('gamesGrid');
+      
+      games.forEach(game => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        card.onclick = () => openModal(game.id);
+
+        card.innerHTML = `
+          <div class="game-preview ${game.preview}">
+            <span class="game-icon">${game.icon}</span>
+            ${game.badge ? `<span class="game-badge badge-${game.badge}">${game.badgeText}</span>` : ''}
+          </div>
+          <div class="game-info">
+            <div class="game-title">${game.name}</div>
+            <div class="game-desc">${game.desc}</div>
+            <div class="game-meta">
+              <span>👥 ${game.players}</span>
+              <span>📊 ${game.level}</span>
+            </div>
+            <div class="game-tags">
+              ${game.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // 打开弹窗
+    function openModal(gameId) {
+      const game = games.find(g => g.id === gameId);
+      if (!game || !game.path) return;
+
+      const modal = document.getElementById('gameModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+
+      modalTitle.textContent = game.name;
+
+      let featuresHtml = game.features.map(f => `<li>${f}</li>`).join('');
+
+      modalBody.innerHTML = `
+        <div class="detail-section">
+          <div class="detail-label">游戏简介</div>
+          <div class="detail-text">${game.intro}</div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">游戏特色</div>
+          <div class="detail-text">
+            <ul style="margin-left: 20px; line-height: 2;">
+              ${featuresHtml}
+            </ul>
+          </div>
+        </div>
+        <button class="play-btn" onclick="playGame('${game.path}')">🎮 开始游戏</button>
+      `;
+
+      modal.classList.add('show');
+    }
+
+    // 关闭弹窗
+    function closeModal() {
+      document.getElementById('gameModal').classList.remove('show');
+    }
+
+    // 开始游戏
+    function playGame(path) {
+      window.location.href = path;
+    }
+
+    // 点击弹窗外部关闭
+    document.getElementById('gameModal').addEventListener('click', (e) => {
+      if (e.target.id === 'gameModal') {
+        closeModal();
+      }
+    });
+
+    // 初始化
+    renderGames();
+  </script>
+</body>
+</html>

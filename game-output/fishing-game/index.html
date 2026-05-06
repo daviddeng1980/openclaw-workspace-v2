@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>克莱尔大钓鱼</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(180deg, #FFB6C1 0%, #87CEEB 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+    #game-title {
+      text-align: center;
+      padding: 10px;
+      color: #FF1493;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    #game-title h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    #game-title p {
+      font-size: 12px;
+      color: #666;
+    }
+    #game-container {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      border: 4px solid #FF69B4;
+      max-width: 100%;
+    }
+    #instructions {
+      max-width: 400px;
+      margin: 15px;
+      padding: 15px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    #instructions h3 {
+      color: #FF1493;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    #instructions ul {
+      padding-left: 20px;
+    }
+    #instructions li {
+      margin-bottom: 5px;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-title">
+    <h1>🐱 克莱尔大钓鱼</h1>
+    <p>休闲钓鱼模拟游戏</p>
+  </div>
+  
+  <div id="game-container"></div>
+  
+  <div id="instructions">
+    <h3>🎮 游戏说明</h3>
+    <ul>
+      <li>点击"配置"选择鱼饵放入钓竿槽位</li>
+      <li>点击"钓鱼"开始，等待浮标变绿</li>
+      <li>浮标变绿时点击"起钓"收获鱼类</li>
+      <li>注意重量，超过钓竿承重会断竿！</li>
+      <li>在商店购买更好的装备</li>
+      <li>赚取足够金钱解锁新场景</li>
+    </ul>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

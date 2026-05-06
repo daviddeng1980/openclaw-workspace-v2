@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>软考高项 - 50天通关</title>
+    <meta name="theme-color" content="#4A90E2">
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --success: #50C878;
+            --warning: #FFB347;
+            --danger: #FF6B6B;
+            --bg: #F8F9FA;
+            --card: #FFFFFF;
+            --text: #2D3436;
+            --text-light: #636E72;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 70px; }
+        
+        /* Header */
+        .header { background: linear-gradient(135deg, var(--primary) 0%, #6C5CE7 100%); color: white; padding: 20px; position: sticky; top: 0; z-index: 100; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .logo { font-size: 20px; font-weight: bold; }
+        .countdown { background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 14px; }
+        .progress-bar { background: rgba(255,255,255,0.3); height: 8px; border-radius: 4px; overflow: hidden; }
+        .progress-fill { background: var(--success); height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+        .progress-text { font-size: 12px; opacity: 0.9; margin-top: 8px; }
+        
+        /* Main Content */
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+        
+        /* Cards */
+        .card { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: var(--shadow); }
+        .card-title { font-size: 16px; font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        
+        /* Today Section */
+        .today-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .day-badge { background: var(--primary); color: white; width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; }
+        .today-info h2 { font-size: 18px; margin-bottom: 4px; }
+        .today-info p { font-size: 13px; color: var(--text-light); }
+        
+        /* Topic List */
+        .topic-list { display: flex; flex-direction: column; gap: 10px; }
+        .topic-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border-radius: 10px; transition: all 0.2s; }
+        .topic-item.done { opacity: 0.6; }
+        .topic-item.done .topic-icon { background: var(--success); }
+        .topic-icon { width: 32px; height: 32px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; }
+        .topic-content { flex: 1; }
+        .topic-name { font-size: 14px; font-weight: 500; }
+        .topic-status { font-size: 12px; color: var(--text-light); }
+        
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; }
+        .stat-item { text-align: center; padding: 15px; background: var(--bg); border-radius: 12px; }
+        .stat-num { font-size: 24px; font-weight: bold; color: var(--primary); }
+        .stat-label { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+        
+        /* Practice Section */
+        .practice-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .practice-cat { background: var(--bg); padding: 15px; border-radius: 12px; text-align: center; transition: all 0.2s; }
+        .practice-cat:active { transform: scale(0.95); }
+        .practice-icon { font-size: 24px; margin-bottom: 8px; }
+        .practice-name { font-size: 14px; font-weight: 500; }
+        .practice-count { font-size: 12px; color: var(--text-light); }
+        
+        /* Quick Actions */
+        .quick-actions { display: flex; gap: 10px; }
+        .action-btn { flex: 1; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; }
+        .action-btn.secondary { background: var(--bg); color: var(--text); }
+        
+        /* Quiz Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--card); border-radius: 20px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; padding: 25px; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .quiz-title { font-size: 16px; font-weight: 600; }
+        .quiz-close { width: 30px; height: 30px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; }
+        .quiz-question { font-size: 15px; margin-bottom: 20px; line-height: 1.6; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-option { padding: 12px 15px; background: var(--bg); border-radius: 10px; border: 2px solid transparent; cursor: pointer; transition: all 0.2s; }
+        .quiz-option:active { transform: scale(0.98); }
+        .quiz-option.selected { border-color: var(--primary); background: rgba(74,144,226,0.1); }
+        .quiz-option.correct { border-color: var(--success); background: rgba(80,200,120,0.1); }
+        .quiz-option.wrong { border-color: var(--danger); background: rgba(255,107,107,0.1); }
+        .quiz-explain { margin-top: 15px; padding: 12px; background: var(--bg); border-radius: 10px; font-size: 13px; display: none; }
+        .quiz-explain.show { display: block; }
+        .quiz-next { margin-top: 20px; width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
+        
+        /* Bottom Nav */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 20px; color: var(--text-light); text-decoration: none; font-size: 12px; cursor: pointer; transition: color 0.2s; }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 20px; }
+        
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.4s ease; }
+        
+        /* Utility */
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .mt-10 { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="logo">📚 软考高项</div>
+            <div class="countdown" id="countdown">距考试 50 天</div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">Day 1/50 - 进度 0%</div>
+    </div>
+    
+    <div class="container" id="mainView">
+        <!-- Today's Learning -->
+        <div class="card fade-in">
+            <div class="today-header">
+                <div class="day-badge" id="dayBadge">1</div>
+                <div class="today-info">
+                    <h2 id="todayTitle">信息化+信息技术</h2>
+                    <p id="todayDesc">高频考点 · 必学</p>
+                </div>
+            </div>
+            <div class="quick-actions">
+                <button class="action-btn" onclick="startQuiz('today')">开始学习</button>
+                <button class="action-btn secondary" onclick="showSection('practice')">背口诀</button>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="card fade-in">
+            <div class="card-title">📊 学习数据</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-num" id="statDays">1</div>
+                    <div class="stat-label">已完成天数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num" id="statQuestions">0</div>
+                    <div class="stat-label">做题数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num" id="statAccuracy">--</div>
+                    <div class="stat-label">正确率</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Practice Categories -->
+        <div class="card fade-in">
+            <div class="card-title">✍️ 专项练习</div>
+            <div class="practice-cats">
+                <div class="practice-cat" onclick="startQuiz('jicheng')">
+                    <div class="practice-icon">📖</div>
+                    <div class="practice-name">整合管理</div>
+                    <div class="practice-count">20+ 题</div>
+                </div>
+                <div class="practice-cat" onclick="startQuiz('fanchou')">
+                    <div class="practice-icon">📋</div>
+                    <div class="practice-name">范围管理</div>
+                    <div class="practice-count">20+ 题</div>
+                </div>
+                <div class="practice-cat" onclick="startQuiz('jindu')">
+                    <div class="practice-icon">⏱️</div>
+                    <div class="practice-name">进度管理</div>
+                    <div class="practice-count">含计算</div>
+                </div>
+                <div class="practice-cat" onclick="startQuiz('chengben')">
+                    <div class="practice-icon">💰</div>
+                    <div class="practice-name">成本管理</div>
+                    <div class="practice-count">挣值计算</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Memory Tips -->
+        <div class="card fade-in">
+            <div class="card-title">🎯 今日口诀</div>
+            <div style="background: var(--bg); padding: 15px; border-radius: 12px; margin-bottom: 10px;">
+                <div style="font-weight: 600; margin-bottom: 8px; color: var(--primary);">十大管理口诀</div>
+                <div style="font-size: 14px; color: var(--text-light);">整范进(766) · 惩治资狗(4363) · 风采干(734)</div>
+            </div>
+            <div style="background: var(--bg); padding: 15px; border-radius: 12px;">
+                <div style="font-weight: 600; margin-bottom: 8px; color: var(--primary);">整合管理7过程</div>
+                <div style="font-size: 14px; color: var(--text-light);">张计只知宫变数（制定章程、制定计划、指导管理、知识、监控、变更、结束）</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quiz Modal -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <div class="quiz-header">
+                <div class="quiz-title" id="quizTitle">练习题</div>
+                <div class="quiz-close" onclick="closeQuiz()">✕</div>
+            </div>
+            <div class="quiz-question" id="quizQuestion">加载中...</div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-explain" id="quizExplain"></div>
+            <button class="quiz-next" id="quizNext" onclick="nextQuestion()">下一题</button>
+        </div>
+    </div>
+    
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showSection('home')">
+            <span class="nav-icon">📚</span>
+            <span>学习</span>
+        </div>
+        <div class="nav-item" onclick="showSection('practice')">
+            <span class="nav-icon">✍️</span>
+            <span>练习</span>
+        </div>
+        <div class="nav-item" onclick="showSection('progress')">
+            <span class="nav-icon">📊</span>
+            <span>进度</span>
+        </div>
+        <div class="nav-item" onclick="showSection('target')">
+            <span class="nav-icon">🎯</span>
+            <span>目标</span>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const learningPlan = [
+            {day:1, topic:"信息化+信息技术", keywords:"新基建/两化融合/数字经济"},
+            {day:2, topic:"IT治理+信息管理", keywords:"DCMM/ITIL/IT服务管理"},
+            {day:3, topic:"信息系统工程", keywords:"软件工程/OOD/系统集成"},
+            {day:4, topic:"项目管理概论", keywords:"PMBOK/项目生命周期"},
+            {day:5, topic:"项目立项管理", keywords:"可行性研究/立项流程"},
+            {day:6, topic:"项目整合管理", keywords:"章程/变更/收尾"},
+            {day:7, topic:"项目范围管理", keywords:"WBS/范围基准"},
+            {day:8, topic:"项目进度管理(上)", keywords:"关键路径/正排反排"},
+            {day:9, topic:"项目进度管理(下)", keywords:"关键链/资源平衡"},
+            {day:10, topic:"项目成本管理(上)", keywords:"成本估算/预算"},
+            {day:11, topic:"项目成本管理(下)", keywords:"挣值分析EVM(必考)"},
+            {day:12, topic:"项目质量管理", keywords:"质量工具/因果图"},
+            {day:13, topic:"项目资源管理", keywords:"RACI矩阵/团队建设"},
+            {day:14, topic:"项目沟通管理", keywords:"沟通模型/会议管理"},
+            {day:15, topic:"项目风险管理", keywords:"风险识别/应对策略"},
+            {day:16, topic:"项目采购管理", keywords:"采购流程/合同类型"},
+            {day:17, topic:"项目干系人管理", keywords:"权力利益方格"},
+            {day:18, topic:"项目绩效域", keywords:"8大绩效域"},
+            {day:19, topic:"配置与变更管理", keywords:"配置库/变更流程"},
+            {day:20, topic:"计算题专项", keywords:"挣值+关键路径综合"},
+            {day:21, topic:"高级项目管理", keywords:"项目集/项目组合/CMMI"},
+            {day:22, topic:"项目管理科学基础", keywords:"IRR/NPV/决策树"},
+            {day:23, topic:"组织通用治理", keywords:"战略目标/治理框架"},
+            {day:24, topic:"组织通用管理", keywords:"流程管理/知识管理"},
+            {day:25, topic:"法律法规", keywords:"合同法/招投标法"},
+            {day:26, topic:"ITTO专项(上)", keywords:"整合/范围/进度ITTO"},
+            {day:27, topic:"ITTO专项(下)", keywords:"成本/质量/风险ITTO"},
+            {day:28, topic:"真题练习(一)", keywords:"2023年选择题"},
+            {day:29, topic:"错题分析", keywords:"分析Day28错误"},
+            {day:30, topic:"真题练习(二)", keywords:"2022年选择题"}
+        ];
+        
+        const questions = [
+            {q:"信息的质量属性不包括？", options:["精确性","完整性","主观性","安全性"], answer:2, explain:"信息质量属性包括：精确性、完整性、可靠性、及时性、经济性、可验证性、安全性，不包括主观性。"},
+            {q:"新基建不包括以下哪项？", options:["5G基站","数据中心","传统钢铁厂","工业互联网"], answer:2, explain:"新基建包括信息基础设施（5G/数据中心）、融合基础设施（工业互联网）、创新基础设施，不包括传统产业。"},
+            {q:"两化融合的核心是？", options:["信息化带动工业化","工业化促进信息化","两者深度结合，走新型工业化道路","用计算机管理工业"], answer:2, explain:"两化融合是信息化和工业化的高层次深度结合，走新型工业化道路。"},
+            {q:"智能制造成熟度最高等级是？", options:["规范级","集成级","优化级","引领级"], answer:3, explain:"智能制造能力成熟度五级：一级规划级→二级规范级→三级集成级→四级优化级→五级引领级。"},
+            {q:"工业互联网体系框架不包括？", options:["网络为基础","数据为核心","平台为中枢","安全为保障"], answer:1, explain:"工业互联网体系：网络为基础+平台为中枢+数据为要素+安全为保障，数据是要素不是核心。"},
+            {q:"5G的三大特点是？", options:["高速率","低时延","大连接","以上都是"], answer:3, explain:"5G具有高速率、低时延和大连接三大特点。"},
+            {q:"云计算SaaS层提供？", options:["基础设施","存储空间","应用软件","开发平台"], answer:2, explain:"IaaS基础设施、PaaS开发平台、SaaS应用软件。"},
+            {q:"大数据4V特征不包括？", options:["Volume","Velocity","Variety","Validity"], answer:3, explain:"大数据4V：Volume大量、Velocity高速、Variety多样、Value价值。"},
+            {q:"信息安全CIA三要素？", options:["保密性、完整性、可用性","真实性、完整性、可用性","保密性、完整性、可控性","真实性、完整性、可控性"], answer:0, explain:"信息安全三要素：保密性(Confidentiality)、完整性(Integrity)、可用性(Availability)。"},
+            {q:"数字政府主要内容？", options:["一网通办","跨省通办","一网统管","以上都是"], answer:3, explain:"数字政府主要内容：一网通办、跨省通办、一网统管。"},
+            {q:"IT服务管理不包括？", options:["变更管理","配置管理","市场营销","服务级别管理"], answer:2, explain:"IT服务管理包括：事件管理、问题管理、变更管理、配置管理、发布管理、服务级别管理等。"},
+            {q:"DCMM成熟度等级有几级？", options:["3级","4级","5级","6级"], answer:2, explain:"数据管理能力成熟度模型DCMM分为五级：初始级→受管理级→稳健级→量化管理级→优化级。"},
+            {q:"OOD原则'对扩展开放，对修改封闭'是？", options:["单职原则","开闭原则","李氏替换原则","依赖倒置原则"], answer:1, explain:"开闭原则：对扩展开放，对修改封闭。"},
+            {q:"区块链典型特征不包括？", options:["多中心化","不可篡改","高成本","开放共识"], answer:2, explain:"区块链典型特征：多中心化、多方维护、时序数据、智能合约、不可篡改、开放共识、安全可信。"},
+            {q:"软件测试中，白盒测试是？", options:["功能测试","结构测试","用户测试","验收测试"], answer:1, explain:"白盒测试是结构测试，知道内部代码；黑盒测试是功能测试，不知道内部。"}
+        ];
+        
+        // State
+        let state = {
+            currentDay: 1,
+            completedDays: [],
+            totalQuestions: 0,
+            correctAnswers: 0,
+            currentQuestion: 0,
+            quizMode: null,
+            selectedAnswer: -1,
+            answered: false
+        };
+        
+        // Load state from localStorage
+        function loadState() {
+            const saved = localStorage.getItem('softExamState');
+            if (saved) {
+                state = {...state, ...JSON.parse(saved)};
+                updateUI();
+            }
+        }
+        
+        // Save state
+        function saveState() {
+            localStorage.setItem('softExamState', JSON.stringify(state));
+        }
+        
+        // Update UI
+        function updateUI() {
+            const progress = (state.completedDays.length / 50) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Day ${state.currentDay}/50 - 进度 ${Math.round(progress)}%`;
+            document.getElementById('countdown').textContent = `距考试 ${50 - state.currentDay + 1} 天`;
+            document.getElementById('dayBadge').textContent = state.currentDay;
+            document.getElementById('statDays').textContent = state.completedDays.length;
+            document.getElementById('statQuestions').textContent = state.totalQuestions;
+            document.getElementById('statAccuracy').textContent = state.totalQuestions > 0 ? Math.round((state.correctAnswers/state.totalQuestions)*100) + '%' : '--';
+            
+            const today = learningPlan[state.currentDay - 1];
+            if (today) {
+                document.getElementById('todayTitle').textContent = today.topic;
+                document.getElementById('todayDesc').textContent = today.keywords;
+            }
+        }
+        
+        // Show section
+        function showSection(section) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            event.target.closest('.nav-item').classList.add('active');
+        }
+        
+        // Quiz functions
+        function startQuiz(mode) {
+            state.quizMode = mode;
+            state.currentQuestion = 0;
+            state.selectedAnswer = -1;
+            state.answered = false;
+            shuffleArray(questions);
+            document.getElementById('quizModal').classList.add('active');
+            showQuestion();
+        }
+        
+        function showQuestion() {
+            const q = questions[state.currentQuestion];
+            document.getElementById('quizTitle').textContent = `练习题 ${state.currentQuestion + 1}/${questions.length}`;
+            document.getElementById('quizQuestion').textContent = q.q;
+            document.getElementById('quizExplain').classList.remove('show');
+            document.getElementById('quizNext').textContent = state.answered ? '下一题' : '确认答案';
+            
+            const opts = document.getElementById('quizOptions');
+            opts.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option';
+                div.textContent = opt;
+                div.onclick = () => selectOption(i);
+                opts.appendChild(div);
+            });
+        }
+        
+        function selectOption(idx) {
+            if (state.answered) return;
+            state.selectedAnswer = idx;
+            document.querySelectorAll('.quiz-option').forEach((el, i) => {
+                el.classList.toggle('selected', i === idx);
+            });
+        }
+        
+        function nextQuestion() {
+            if (!state.answered) {
+                if (state.selectedAnswer === -1) {
+                    alert('请选择一个答案');
+                    return;
+                }
+                state.answered = true;
+                state.totalQuestions++;
+                
+                const q = questions[state.currentQuestion];
+                const opts = document.querySelectorAll('.quiz-option');
+                
+                if (state.selectedAnswer === q.answer) {
+                    state.correctAnswers++;
+                    opts[state.selectedAnswer].classList.add('correct');
+                } else {
+                    opts[state.selectedAnswer].classList.add('wrong');
+                    opts[q.answer].classList.add('correct');
+                }
+                
+                document.getElementById('quizExplain').textContent = q.explain;
+                document.getElementById('quizExplain').classList.add('show');
+                document.getElementById('quizNext').textContent = '下一题';
+                saveState();
+                updateUI();
+            } else {
+                state.currentQuestion++;
+                state.selectedAnswer = -1;
+                if (state.currentQuestion >= questions.length) {
+                    alert(`练习完成！\n正确率：${Math.round((state.correctAnswers/state.totalQuestions)*100)}%`);
+                    closeQuiz();
+                } else {
+                    showQuestion();
+                }
+            }
+        }
+        
+        function closeQuiz() {
+            document.getElementById('quizModal').classList.remove('active');
+        }
+        
+        // Helper
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+        
+        // Mark day complete
+        function markDayComplete() {
+            if (!state.completedDays.includes(state.currentDay)) {
+                state.completedDays.push(state.currentDay);
+                if (state.currentDay < 50) {
+                    state.currentDay++;
+                }
+                saveState();
+                updateUI();
+            }
+        }
+        
+        // Init
+        loadState();
+    </script>
+</body>
+</html>

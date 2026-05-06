@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>游戏中心</title>
+  <style>
+    :root {
+      --bg-color: #1a1a2e;
+      --card-bg: #16213e;
+      --accent: #e94560;
+      --text: #eaeaea;
+      --text-dim: #8b8b9e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--bg-color);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+      background-image: 
+        radial-gradient(ellipse at 20% 80%, rgba(233, 69, 96, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(74, 222, 128, 0.1) 0%, transparent 50%);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: var(--accent);
+    }
+
+    .game-list {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(233, 69, 96, 0.3);
+    }
+
+    .game-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .game-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-desc {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 游戏中心</h1>
+  
+  <div class="game-list">
+    <div class="game-card" onclick="location.href='photo-puzzle/index-v2-v2.0.html'">
+      <div class="game-icon">🧩</div>
+      <div class="game-name">照片拼图</div>
+      <div class="game-desc">选择图片和难度，先记忆10秒，然后将图片切成小块并打乱，通过拖拽交换碎片位置完成拼图。</div>
+    </div>
+
+    <div class="game-card" onclick="location.href='water-thief-game.html'">
+      <div class="game-icon">💧</div>
+      <div class="game-name">偷水大作战</div>
+      <div class="game-desc">点击屏幕收集水滴，碰到敌人会减少水滴。目标是在规定时间内收集尽可能多的水滴！</div>
+    </div>
+  </div>
+</body>
+</html>

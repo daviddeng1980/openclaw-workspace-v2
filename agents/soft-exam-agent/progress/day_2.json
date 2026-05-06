@@ -1,0 +1,12 @@
+{
+  "day": 2,
+  "date": "2026-03-30",
+  "topic": "IT治理+信息管理",
+  "completed": true,
+  "duration": 50,
+  "questionsTotal": 10,
+  "questionsCorrect": 9,
+  "accuracy": "90%",
+  "notes": "DCMM五级/IT服务管理口诀是高频考点",
+  "nextDay": 3
+}

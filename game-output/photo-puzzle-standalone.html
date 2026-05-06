@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>照片拼图 - 记忆模式</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #1a1a2e;
+      --card-bg: #16213e;
+      --accent: #e94560;
+      --accent-glow: #ff6b6b;
+      --text: #eaeaea;
+      --text-dim: #8b8b9e;
+      --success: #4ade80;
+      --piece-gap: 2px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--bg-color);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(ellipse at 20% 80%, rgba(233, 69, 96, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(74, 222, 128, 0.1) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 0 30px;
+    }
+
+    h1 {
+      font-family: 'ZCOOL KuaiLe', cursive;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .step {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2px solid var(--text-dim);
+      transition: all 0.3s ease;
+    }
+
+    .step.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .step.completed {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .upload-area {
+      border: 2px dashed var(--text-dim);
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-area:hover, .upload-area.dragover {
+      border-color: var(--accent);
+      background: rgba(233, 69, 96, 0.1);
+    }
+
+    .upload-area input {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .upload-text {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .preview-img.has-image {
+      display: block;
+    }
+
+    .change-btn {
+      margin-top: 12px;
+      padding: 8px 20px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .preview-img.has-image + .change-btn {
+      display: inline-block;
+    }
+
+    .difficulty-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .difficulty-btn {
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .difficulty-btn:hover {
+      background: rgba(233, 69, 96, 0.1);
+    }
+
+    .difficulty-btn.selected {
+      border-color: var(--accent);
+      background: rgba(233, 69, 96, 0.2);
+      box-shadow: 0 0 20px rgba(233, 69, 96, 0.2);
+    }
+
+    .difficulty-btn .size {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .difficulty-btn .label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+      border: none;
+      border-radius: 16px;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(233, 69, 96, 0.4);
+      margin-top: 12px;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(233, 69, 96, 0.5);
+    }
+
+    .start-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .game-area {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .game-area.active {
+      display: flex;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 12px 0;
+      margin-bottom: 12px;
+    }
+
+    .timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-glow);
+    }
+
+    .moves {
+      font-size: 1rem;
+      color: var(--text-dim);
+    }
+
+    /* 预览阶段 */
+    .preview-phase {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      flex: 1;
+    }
+
+    .preview-phase.active {
+      display: flex;
+    }
+
+    .preview-image {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .preview-countdown {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent-glow);
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .preview-text {
+      color: var(--text-dim);
+      margin-top: 12px;
+      font-size: 1rem;
+    }
+
+    .puzzle-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1;
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .puzzle-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .puzzle-piece {
+      position: absolute;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, top 0.2s ease, left 0.2s ease;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .puzzle-piece:active {
+      cursor: grabbing;
+      z-index: 100;
+    }
+
+    .puzzle-piece.dragging {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transform: scale(1.02);
+      z-index: 1000;
+      transition: none;
+    }
+
+    .puzzle-piece.correct {
+      border: 2px solid var(--success);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+    }
+
+    .puzzle-piece.wrong {
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .puzzle-piece img {
+      width: 100%;
+      height: 100%;
+      object-fit: none;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .hint-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .hint-layer.visible {
+      opacity: 0.3;
+    }
+
+    .hint-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      animation: popIn 0.4s ease;
+      max-width: 90%;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal h2 {
+      font-size: 1.8rem;
+      color: var(--success);
+      margin-bottom: 16px;
+    }
+
+    .modal .stats {
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .modal-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .modal-btn.primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .modal-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .container {
+        padding: 16px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .puzzle-container {
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧩 照片拼图</h1>
+      <p class="subtitle">记忆模式 - 先看10秒再拼图</p>
+    </header>
+
+    <div class="steps">
+      <div class="step active" data-step="1"></div>
+      <div class="step" data-step="2"></div>
+      <div class="step" data-step="3"></div>
+    </div>
+
+    <!-- 步骤1: 选择图片 -->
+    <div class="card" id="step1">
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="imageInput" accept="image/*">
+        <div class="upload-icon">📷</div>
+        <p class="upload-text">点击或拖拽选择图片</p>
+        <img class="preview-img" id="previewImg" alt="预览">
+        <button class="change-btn">更换图片</button>
+      </div>
+    </div>
+
+    <!-- 步骤2: 选择难度 -->
+    <div class="card" id="step2" style="display: none;">
+      <h3 style="margin-bottom: 16px; text-align: center;">选择难度</h3>
+      <div class="difficulty-grid">
+        <div class="difficulty-btn" data-size="3">
+          <div class="size">3×3</div>
+          <div class="label">简单</div>
+        </div>
+        <div class="difficulty-btn" data-size="5">
+          <div class="size">5×5</div>
+          <div class="label">中等</div>
+        </div>
+        <div class="difficulty-btn" data-size="10">
+          <div class="size">10×10</div>
+          <div class="label">困难</div>
+        </div>
+        <div class="difficulty-btn" data-size="20">
+          <div class="size">20×20</div>
+          <div class="label">大师</div>
+        </div>
+      </div>
+
+      <button class="start-btn" id="startBtn" disabled>开始游戏</button>
+    </div>
+
+    <!-- 步骤3: 预览阶段 -->
+    <div class="preview-phase" id="previewPhase">
+      <img class="preview-image" id="previewImage" alt="预览">
+      <div class="preview-countdown" id="previewCountdown">10</div>
+      <div class="preview-text">记住图片位置，10秒后开始拼图</div>
+    </div>
+
+    <!-- 游戏区域 -->
+    <div class="game-area" id="gameArea">
+      <div class="game-header">
+        <div>
+          <div class="timer" id="timer">00:00</div>
+        </div>
+        <div class="moves">步数: <span id="moves">0</span></div>
+        <button class="hint-btn" id="toggleHintBtn">👁️</button>
+      </div>
+      
+      <div class="puzzle-container" id="puzzleContainer">
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+        <div class="hint-layer" id="hintLayer">
+          <img id="hintImage" alt="提示">
+        </div>
+      </div>
+
+      <button class="start-btn" id="restartBtn" style="margin-top: 20px;">🔄 重新开始</button>
+    </div>
+  </div>
+
+  <!-- 完成弹窗 -->
+  <div class="modal" id="completeModal">
+    <div class="modal-content">
+      <h2>🎉 完成!</h2>
+      <div class="stats">
+        <p>用时: <span id="finalTime">00:00</span></p>
+        <p>步数: <span id="finalMoves">0</span></p>
+      </div>
+      <div class="modal-btns">
+        <button class="modal-btn secondary" id="backBtn">返回</button>
+        <button class="modal-btn primary" id="replayBtn">再玩一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      image: null,
+      gridSize: 3,
+      pieces: [],
+      moves: 0,
+      startTime: null,
+      timerInterval: null,
+      isComplete: false,
+      hintMode: false,
+      selectedDifficulty: null,
+      draggedPiece: null,
+      originalPosition: null,
+      previewCountdown: 10,
+      gamePhase: 'select' // select, preview, playing
+    };
+
+    const uploadArea = document.getElementById('uploadArea');
+    const imageInput = document.getElementById('imageInput');
+    const previewImg = document.getElementById('previewImg');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('gameArea');
+    const previewPhase = document.getElementById('previewPhase');
+    const previewImage = document.getElementById('previewImage');
+    const previewCountdown = document.getElementById('previewCountdown');
+    const startBtn = document.getElementById('startBtn');
+    const puzzleGrid = document.getElementById('puzzleGrid');
+    const puzzleContainer = document.getElementById('puzzleContainer');
+    const timerEl = document.getElementById('timer');
+    const movesEl = document.getElementById('moves');
+    const hintLayer = document.getElementById('hintLayer');
+    const hintImage = document.getElementById('hintImage');
+    const completeModal = document.getElementById('completeModal');
+
+    function updateSteps(step) {
+      document.querySelectorAll('.step').forEach((el, i) => {
+        el.classList.remove('active', 'completed');
+        if (i + 1 < step) el.classList.add('completed');
+        if (i + 1 === step) el.classList.add('active');
+      });
+    }
+
+    // 图片选择
+    uploadArea.addEventListener('click', () => imageInput.click());
+    
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        loadImage(file);
+      }
+    });
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) loadImage(file);
+    });
+
+    function loadImage(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        state.image = e.target.result;
+        previewImg.src = state.image;
+        previewImg.classList.add('has-image');
+        step2.style.display = 'block';
+        updateSteps(2);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 难度选择
+    document.querySelectorAll('.difficulty-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.gridSize = parseInt(btn.dataset.size);
+        state.selectedDifficulty = btn.dataset.size;
+        startBtn.disabled = !state.image;
+      });
+    });
+
+    // 提示开关
+    const hintToggle = document.getElementById('hintToggle');
+
+    document.getElementById('toggleHintBtn').addEventListener('click', () => {
+      state.hintMode = !state.hintMode;
+      hintLayer.classList.toggle('visible', state.hintMode);
+    });
+
+    // 开始游戏 - 预览阶段
+    startBtn.addEventListener('click', startPreview);
+
+    function startPreview() {
+      state.gamePhase = 'preview';
+      step1.style.display = 'none';
+      step2.style.display = 'none';
+      previewPhase.classList.add('active');
+      updateSteps(3);
+
+      previewImage.src = state.image;
+      hintImage.src = state.image;
+      state.previewCountdown = 10;
+      previewCountdown.textContent = '10';
+
+      // 预览倒计时
+      const countdownInterval = setInterval(() => {
+        state.previewCountdown--;
+        previewCountdown.textContent = state.previewCountdown;
+        
+        if (state.previewCountdown <= 0) {
+          clearInterval(countdownInterval);
+          startPuzzlePhase();
+        }
+      }, 1000);
+    }
+
+    function startPuzzlePhase() {
+      previewPhase.classList.remove('active');
+      step3.classList.add('active');
+      state.gamePhase = 'playing';
+
+      state.moves = 0;
+      state.isComplete = false;
+      movesEl.textContent = '0';
+
+      // 启动计时器
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.startTime = Date.now();
+      state.timerInterval = setInterval(updateTimer, 1000);
+
+      createPuzzle();
+    }
+
+    function updateTimer() {
+      const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+      const mins = Math.floor(elapsed / 60).toString().padStart(2, '0');
+      const secs = (elapsed % 60).toString().padStart(2, '0');
+      timerEl.textContent = `${mins}:${secs}`;
+    }
+
+    function createPuzzle() {
+      puzzleGrid.innerHTML = '';
+      const size = state.gridSize;
+      const containerSize = puzzleContainer.offsetWidth;
+      const pieceSize = containerSize / size;
+      const gap = 2;
+
+      // 创建碎片 - 每个碎片初始在正确位置
+      state.pieces = [];
+      for (let row = 0; row < size; row++) {
+        for (let col = 0; col < size; col++) {
+          state.pieces.push({
+            correctRow: row,
+            correctCol: col,
+            currentRow: row,
+            currentCol: col,
+            isCorrect: true
+          });
+        }
+      }
+
+      // Fisher-Yates 打乱 - 打乱位置但记录原位置
+      const shuffled = [...state.pieces];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      // 重新分配打乱后的位置
+      shuffled.forEach((piece, i) => {
+        piece.currentRow = Math.floor(i / size);
+        piece.currentCol = i % size;
+        piece.isCorrect = (piece.currentRow === piece.correctRow && piece.currentCol === piece.correctCol);
+      });
+
+      state.pieces = shuffled;
+
+      // 创建 DOM 元素
+      state.pieces.forEach((piece, index) => {
+        const pieceEl = document.createElement('div');
+        pieceEl.className = 'puzzle-piece';
+        if (piece.isCorrect) pieceEl.classList.add('correct');
+        pieceEl.dataset.index = index;
+        
+        const img = document.createElement('img');
+        img.src = state.image;
+        img.style.width = `${containerSize * size}px`;
+        img.style.height = `${containerSize * size}px`;
+        img.style.objectPosition = `-${piece.correctCol * pieceSize}px -${piece.correctRow * pieceSize}px`;
+        
+        pieceEl.appendChild(img);
+        updatePiecePosition(pieceEl, piece.currentRow, piece.currentCol, pieceSize, gap);
+        
+        // 拖拽事件
+        pieceEl.addEventListener('mousedown', startDrag);
+        pieceEl.addEventListener('touchstart', startDrag, { passive: false });
+        
+        puzzleGrid.appendChild(pieceEl);
+      });
+    }
+
+    function updatePiecePosition(el, row, col, pieceSize, gap) {
+      el.style.width = `${pieceSize - gap}px`;
+      el.style.height = `${pieceSize - gap}px`;
+      el.style.top = `${row * pieceSize + gap/2}px`;
+      el.style.left = `${col * pieceSize + gap/2}px`;
+    }
+
+    function startDrag(e) {
+      if (state.isComplete || state.gamePhase !== 'playing') return;
+      e.preventDefault();
+      
+      const pieceEl = e.currentTarget;
+      const index = parseInt(pieceEl.dataset.index);
+      const piece = state.pieces[index];
+      
+      // 记录原始位置（用于放错时返回）
+      state.originalPosition = {
+        row: piece.currentRow,
+        col: piece.currentCol
+      };
+      
+      state.draggedPiece = { piece, element: pieceEl };
+      pieceEl.classList.add('dragging');
+      
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const rect = puzzleContainer.getBoundingClientRect();
+      
+      const pieceSize = rect.width / state.gridSize;
+      
+      state.dragOffset = {
+        x: clientX - rect.left - piece.currentCol * pieceSize,
+        y: clientY - rect.top - piece.currentRow * pieceSize
+      };
+
+      document.addEventListener('mousemove', onDrag);
+      document.addEventListener('mouseup', endDrag);
+      document.addEventListener('touchmove', onDrag, { passive: false });
+      document.addEventListener('touchend', endDrag);
+    }
+
+    function onDrag(e) {
+      if (!state.draggedPiece) return;
+      e.preventDefault();
+      
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const rect = puzzleContainer.getBoundingClientRect();
+      
+      const pieceSize = rect.width / state.gridSize;
+      
+      let newCol = Math.floor((clientX - rect.left) / pieceSize);
+      let newRow = Math.floor((clientY - rect.top) / pieceSize);
+      
+      // 边界限制
+      newCol = Math.max(0, Math.min(state.gridSize - 1, newCol));
+      newRow = Math.max(0, Math.min(state.gridSize - 1, newRow));
+      
+      const { piece, element } = state.draggedPiece;
+      
+      if (newRow !== piece.currentRow || newCol !== piece.currentCol) {
+        // 检查目标位置是否是正确的位置
+        const isCorrectPosition = (piece.correctRow === newRow && piece.correctCol === newCol);
+        
+        // 检查目标位置是否已有其他正确碎片
+        const occupiedPiece = state.pieces.find(p => 
+          p !== piece && p.currentRow === newRow && p.currentCol === newCol
+        );
+        
+        if (occupiedPiece && occupiedPiece.isCorrect) {
+          // 目标位置已被正确碎片占用，不能放置
+          return;
+        }
+        
+        // 尝试放置
+        if (isCorrectPosition) {
+          // 放对了！保持在这个位置
+          piece.currentRow = newRow;
+          piece.currentCol = newCol;
+          piece.isCorrect = true;
+          element.classList.add('correct');
+          element.classList.remove('wrong');
+        } else {
+          // 放错了！弹回原位
+          piece.currentRow = state.originalPosition.row;
+          piece.currentCol = state.originalPosition.col;
+          element.classList.add('wrong');
+          setTimeout(() => element.classList.remove('wrong'), 300);
+        }
+        
+        // 更新 DOM
+        updatePiecePosition(element, piece.currentRow, piece.currentCol, pieceSize, 2);
+        
+        // 如果放对了，记录步数
+        if (isCorrectPosition) {
+          state.moves++;
+          movesEl.textContent = state.moves;
+          
+          // 如果之前这个位置有错误碎片，把它移走
+          if (occupiedPiece) {
+            occupiedPiece.currentRow = state.originalPosition.row;
+            occupiedPiece.currentCol = state.originalPosition.col;
+            occupiedPiece.isCorrect = false;
+            const occupiedEl = puzzleGrid.children[state.pieces.indexOf(occupiedPiece)];
+            occupiedEl.classList.remove('correct');
+            updatePiecePosition(occupiedEl, occupiedPiece.currentRow, occupiedPiece.currentCol, pieceSize, 2);
+          }
+        }
+        
+        // 检查完成
+        checkComplete();
+      }
+    }
+
+    function endDrag() {
+      if (state.draggedPiece) {
+        state.draggedPiece.element.classList.remove('dragging');
+        
+        // 如果放错了且不在正确位置，动画弹回
+        const { piece, element } = state.draggedPiece;
+        if (!piece.isCorrect && (piece.currentRow !== piece.correctRow || piece.currentCol !== piece.correctCol)) {
+          const pieceSize = puzzleContainer.offsetWidth / state.gridSize;
+          updatePiecePosition(element, state.originalPosition.row, state.originalPosition.col, pieceSize, 2);
+          piece.currentRow = state.originalPosition.row;
+          piece.currentCol = state.originalPosition.col;
+        }
+        
+        state.draggedPiece = null;
+      }
+      
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('mouseup', endDrag);
+      document.removeEventListener('touchmove', onDrag);
+      document.removeEventListener('touchend', endDrag);
+    }
+
+    function checkComplete() {
+      const isComplete = state.pieces.every(p => p.isCorrect);
+      
+      if (isComplete && !state.isComplete) {
+        state.isComplete = true;
+        clearInterval(state.timerInterval);
+        
+        document.getElementById('finalTime').textContent = timerEl.textContent;
+        document.getElementById('finalMoves').textContent = state.moves;
+        
+        setTimeout(() => {
+          completeModal.classList.add('active');
+          createConfetti();
+        }, 300);
+      }
+    }
+
+    function createConfetti() {
+      const colors = ['#e94560', '#4ade80', '#fbbf24', '#60a5fa', '#f472b6'];
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 30);
+      }
+    }
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      completeModal.classList.remove('active');
+      resetGame();
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      completeModal.classList.remove('active');
+      startPreview();
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      if (confirm('确定要重新开始吗？')) {
+        startPreview();
+      }
+    });
+
+    function resetGame() {
+      step1.style.display = 'block';
+      step2.style.display = 'none';
+      step3.classList.remove('active');
+      previewPhase.classList.remove('active');
+      state.gamePhase = 'select';
+      updateSteps(1);
+      
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+      }
+    }
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        if (step3.classList.contains('active') && !state.isComplete) {
+          createPuzzle();
+        }
+      }, 250);
+    });
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>照片拼图 - 游戏</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: sans-serif; background: #1a1a2e; color: #fff; min-height: 100vh; padding: 20px; }
+    .container { max-width: 400px; margin: 0 auto; }
+    h1 { text-align: center; margin-bottom: 20px; color: #e94560; }
+    .card { background: #16213e; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .upload { border: 2px dashed #666; border-radius: 12px; padding: 30px; text-align: center; cursor: pointer; }
+    .upload:hover { border-color: #e94560; }
+    .upload input { display: none; }
+    .upload-icon { font-size: 2.5rem; }
+    .upload p { color: #888; margin-top: 8px; }
+    .preview-thumb { width: 100%; max-height: 150px; object-fit: contain; border-radius: 8px; margin-top: 10px; display: none; }
+    .preview-thumb.show { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-btn { padding: 12px; background: #252540; border: 2px solid transparent; border-radius: 8px; cursor: pointer; text-align: center; color: #fff; }
+    .grid-btn.selected { border-color: #e94560; }
+    .grid-btn .size { font-size: 1.2rem; font-weight: bold; }
+    .grid-btn .label { font-size: 0.75rem; color: #888; margin-top: 4px; }
+    .btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #e94560, #ff6b6b); border: none; border-radius: 10px; color: #fff; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 14px; }
+    .btn:disabled { opacity: 0.5; }
+    .game { display: none; }
+    .game.active { display: block; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .timer { font-size: 1.1rem; font-weight: bold; color: #ff6b6b; }
+    .moves { color: #888; }
+    .hint-btn { padding: 6px 12px; background: #333; border: none; border-radius: 6px; color: #fff; cursor: pointer; font-size: 0.85rem; }
+    .puzzle { width: 350px; height: 350px; background: #16213e; border-radius: 10px; overflow: hidden; position: relative; margin: 0 auto; }
+    .puzzle.completed { border: 3px solid #4ade80; }
+    .piece { position: absolute; overflow: hidden; cursor: grab; }
+    .piece:active { cursor: grabbing; }
+    .piece img { position: absolute; pointer-events: none; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 100; }
+    .modal.active { display: flex; }
+    .modal-content { background: #16213e; padding: 25px; border-radius: 16px; text-align: center; }
+    .modal h2 { color: #4ade80; margin-bottom: 12px; }
+    .modal p { color: #888; margin-bottom: 16px; }
+    .modal-btns { display: flex; gap: 10px; justify-content: center; }
+    .modal-btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; }
+    .modal-btn.primary { background: #e94560; color: #fff; }
+    .modal-btn.secondary { background: #333; color: #fff; }
+    .hint-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; flex-direction: column; z-index: 200; }
+    .hint-modal.active { display: flex; }
+    .hint-modal img { max-width: 90%; max-height: 60%; border-radius: 8px; }
+    .hint-modal button { margin-top: 15px; padding: 10px 20px; background: #e94560; border: none; border-radius: 8px; color: #fff; cursor: pointer; }
+    .confetti { position: fixed; width: 8px; height: 8px; top: -10px; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧩 照片拼图</h1>
+    <div class="card" id="step1">
+      <div class="upload" id="upload">
+        <input type="file" id="imageInput" accept="image/*">
+        <div class="upload-icon">📷</div>
+        <p>点击选择图片</p>
+        <img id="previewThumb" class="preview-thumb">
+      </div>
+    </div>
+    <div class="card" id="step2" style="display:none;">
+      <h3 style="text-align:center;margin-bottom:14px;">选择难度</h3>
+      <div class="grid">
+        <div class="grid-btn" data-size="3"><div class="size">3×3</div><div class="label">简单</div></div>
+        <div class="grid-btn" data-size="4"><div class="size">4×4</div><div class="label">中等</div></div>
+        <div class="grid-btn" data-size="5"><div class="size">5×5</div><div class="label">较难</div></div>
+        <div class="grid-btn" data-size="6"><div class="size">6×6</div><div class="label">困难</div></div>
+      </div>
+      <button class="btn" id="startBtn" disabled>开始游戏</button>
+    </div>
+    <div class="card" id="preview" style="display:none;">
+      <img id="previewImg" style="width:100%;border-radius:8px;">
+      <div id="countdown" style="font-size:2.5rem;font-weight:bold;text-align:center;margin:15px 0;color:#ff6b6b;">10</div>
+      <p style="text-align:center;color:#888;font-size:0.9rem;">记住图片，10秒后开始</p>
+    </div>
+    <div class="game" id="game">
+      <div class="header">
+        <div class="timer" id="timer">00:00</div>
+        <button class="hint-btn" id="hintBtn">👁️ 原图</button>
+        <div class="moves">步数:<span id="moves">0</span></div>
+      </div>
+      <div class="puzzle" id="puzzle"></div>
+      <button class="btn" id="restartBtn">🔄 重新开始</button>
+    </div>
+  </div>
+  <div class="modal" id="completeModal">
+    <div class="modal-content">
+      <h2>🎉 完成!</h2>
+      <p>用时: <span id="finalTime">00:00</span> | 步数: <span id="finalMoves">0</span></p>
+      <div class="modal-btns">
+        <button class="modal-btn secondary" id="backBtn">返回</button>
+        <button class="modal-btn primary" id="replayBtn">再玩</button>
+      </div>
+    </div>
+  </div>
+  <div class="hint-modal" id="hintModal">
+    <img id="hintImg" src="">
+    <button id="closeHint">关闭</button>
+  </div>
+  <script>
+    const state = { image: null, gridSize: 3, pieces: [], moves: 0, timer: null, isComplete: false, dragging: null };
+    const PUZZLE_SIZE = 350;
+    const puzzle = document.getElementById('puzzle');
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            const max = PUZZLE_SIZE;
+            if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            state.image = dataUrl;
+            document.getElementById('previewThumb').src = dataUrl;
+            document.getElementById('previewThumb').classList.add('show');
+            resolve();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    document.getElementById('upload').onclick = () => document.getElementById('imageInput').click();
+    document.getElementById('imageInput').onchange = async (e) => {
+      if (e.target.files[0]) { await compressImage(e.target.files[0]); document.getElementById('step2').style.display = 'block'; }
+    };
+    document.querySelectorAll('.grid-btn').forEach(btn => {
+      btn.onclick = () => { document.querySelectorAll('.grid-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.gridSize = parseInt(btn.dataset.size); document.getElementById('startBtn').disabled = false; };
+    });
+    document.getElementById('startBtn').onclick = () => {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('preview').style.display = 'block';
+      document.getElementById('previewImg').src = state.image;
+      let count = 10;
+      document.getElementById('countdown').textContent = count;
+      const interval = setInterval(() => { if (--count <= 0) { clearInterval(interval); startGame(); } document.getElementById('countdown').textContent = count; }, 1000);
+    };
+    function startGame() {
+      document.getElementById('preview').style.display = 'none';
+      document.getElementById('game').classList.add('active');
+      state.moves = 0; state.isComplete = false;
+      document.getElementById('moves').textContent = '0';
+      puzzle.classList.remove('completed');
+      if (state.timer) clearInterval(state.timer);
+      state.startTime = Date.now();
+      state.timer = setInterval(() => { const s = Math.floor((Date.now() - state.startTime) / 1000); document.getElementById('timer').textContent = Math.floor(s/60).toString().padStart(2,'0') + ':' + (s%60).toString().padStart(2,'0'); }, 1000);
+      createPuzzle();
+    }
+    function createPuzzle() {
+      puzzle.innerHTML = '';
+      const size = state.gridSize;
+      const pieceSize = PUZZLE_SIZE / size;
+      const gap = 2;
+      state.pieces = [];
+      for (let row = 0; row < size; row++) { for (let col = 0; col < size; col++) { state.pieces.push({ correctRow: row, correctCol: col, row: row, col: col }); } }
+      for (let i = 0; i < 300; i++) { const a = Math.floor(Math.random() * state.pieces.length); const b = Math.floor(Math.random() * state.pieces.length); const t = { row: state.pieces[a].row, col: state.pieces[a].col }; state.pieces[a].row = state.pieces[b].row; state.pieces[a].col = state.pieces[b].col; state.pieces[b].row = t.row; state.pieces[b].col = t.col; }
+      if (state.pieces.every(p => p.row === p.correctRow && p.col === p.correctCol)) { const t = { row: state.pieces[0].row, col: state.pieces[0].col }; state.pieces[0].row = state.pieces[1].row; state.pieces[0].col = state.pieces[1].col; state.pieces[1].row = t.row; state.pieces[1].col = t.col; }
+      state.pieces.forEach((p, i) => {
+        const el = document.createElement('div');
+        el.className = 'piece';
+        el.style.width = (pieceSize - gap) + 'px';
+        el.style.height = (pieceSize - gap) + 'px';
+        el.style.left = (p.col * pieceSize + gap/2) + 'px';
+        el.style.top = (p.row * pieceSize + gap/2) + 'px';
+        const img = document.createElement('img');
+        img.src = state.image;
+        img.style.width = PUZZLE_SIZE + 'px';
+        img.style.height = PUZZLE_SIZE + 'px';
+        img.style.left = (-p.correctCol * pieceSize) + 'px';
+        img.style.top = (-p.correctRow * pieceSize) + 'px';
+        el.appendChild(img);
+        el.dataset.index = i;
+        el.onmousedown = startDrag;
+        el.ontouchstart = startDrag;
+        puzzle.appendChild(el);
+      });
+    }
+    function startDrag(e) {
+      if (state.isComplete) return;
+      e.preventDefault();
+      const el = e.currentTarget;
+      state.dragging = { el, piece: state.pieces[parseInt(el.dataset.index)], ox: el.offsetLeft, oy: el.offsetTop };
+      el.style.zIndex = 100;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      state.dragging.dx = cx - el.offsetLeft;
+      state.dragging.dy = cy - el.offsetTop;
+      document.onmousemove = onDrag;
+      document.onmouseup = endDrag;
+      document.ontouchmove = onDrag;
+      document.ontouchend = endDrag;
+    }
+    function onDrag(e) {
+      if (!state.dragging) return;
+      e.preventDefault();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      state.dragging.el.style.left = (cx - state.dragging.dx) + 'px';
+      state.dragging.el.style.top = (cy - state.dragging.dy) + 'px';
+    }
+    function endDrag() {
+      if (!state.dragging) return;
+      const { el, piece } = state.dragging;
+      const size = state.gridSize;
+      const pieceSize = PUZZLE_SIZE / size;
+      const cx = el.offsetLeft + el.offsetWidth / 2;
+      const cy = el.offsetTop + el.offsetHeight / 2;
+      let nc = Math.floor(cx / pieceSize);
+      let nr = Math.floor(cy / pieceSize);
+      nc = Math.max(0, Math.min(size - 1, nc));
+      nr = Math.max(0, Math.min(size - 1, nr));
+      const target = state.pieces.find(p => p !== piece && p.row === nr && p.col === nc);
+      const gap = 2;
+      if (target) { const tr = piece.row, tc = piece.col; piece.row = nr; piece.col = nc; target.row = tr; target.col = tc; el.style.left = (nc * pieceSize + gap/2) + 'px'; el.style.top = (nr * pieceSize + gap/2) + 'px'; const tel = puzzle.children[state.pieces.indexOf(target)]; tel.style.left = (tc * pieceSize + gap/2) + 'px'; tel.style.top = (tr * pieceSize + gap/2) + 'px'; state.moves++; document.getElementById('moves').textContent = state.moves; } 
+      else { el.style.left = (piece.col * pieceSize + gap/2) + 'px'; el.style.top = (piece.row * pieceSize + gap/2) + 'px'; }
+      el.style.zIndex = '';
+      state.dragging = null;
+      document.onmousemove = null; document.onmouseup = null; document.ontouchmove = null; document.ontouchend = null;
+      if (state.pieces.every(p => p.row === p.correctRow && p.col === p.correctCol)) { state.isComplete = true; clearInterval(state.timer); puzzle.classList.add('completed'); document.getElementById('finalTime').textContent = document.getElementById('timer').textContent; document.getElementById('finalMoves').textContent = state.moves; setTimeout(() => { document.getElementById('completeModal').classList.add('active'); createConfetti(); }, 300); }
+    }
+    function createConfetti() { const colors = ['#e94560', '#4ade80', '#fbbf24', '#60a5fa']; for (let i = 0; i < 40; i++) setTimeout(() => { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[Math.floor(Math.random() * colors.length)]; c.style.animationDuration = (2 + Math.random() * 2) + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 4000); }, i * 30); }
+    document.getElementById('hintBtn').onclick = () => { document.getElementById('hintImg').src = state.image; document.getElementById('hintModal').classList.add('active'); };
+    document.getElementById('closeHint').onclick = () => document.getElementById('hintModal').classList.remove('active');
+    document.getElementById('backBtn').onclick = () => location.reload();
+    document.getElementById('replayBtn').onclick = () => { document.getElementById('completeModal').classList.remove('active'); startGame(); };
+    document.getElementById('restartBtn').onclick = () => startGame();
+  </script>
+</body>
+</html>

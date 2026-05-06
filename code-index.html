@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开发应用 - Daviddeng</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+      background: #0a0a0f; 
+      color: #fff;
+      min-height: 100vh;
+    }
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 60px 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #00ff88, #00cc6a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .subtitle { color: #888; font-size: 1.1rem; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .app-card {
+      background: linear-gradient(145deg, #1a1a2e, #16213e);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .app-icon { font-size: 3rem; margin-bottom: 15px; }
+    .app-name { font-size: 1.4rem; color: #00ff88; margin-bottom: 10px; }
+    .app-desc { color: #aaa; font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px; }
+    .app-link {
+      display: inline-block;
+      padding: 10px 24px;
+      background: linear-gradient(135deg, #00ff88, #00cc6a);
+      color: #000;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+    .app-link:hover { transform: scale(1.05); }
+    .section-title {
+      font-size: 1.8rem;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #00ff88;
+    }
+    .external-apps { margin-top: 40px; }
+    .external-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+    .external-name { color: #e94560; font-size: 1.2rem; margin-bottom: 8px; }
+    .external-desc { color: #888; font-size: 0.9rem; }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #555;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🛠️ 开发应用</h1>
+    <p class="subtitle">基于 AI 的工具与游戏集合</p>
+  </div>
+  
+  <div class="container">
+    <h2 class="section-title">🎮 游戏娱乐</h2>
+    <div class="apps-grid">
+      <div class="app-card">
+        <div class="app-icon">🫘</div>
+        <div class="app-name">豆子滚球</div>
+        <div class="app-desc">
+          通过手机陀螺仪控制豆子滚动的物理游戏。倾斜手机控制方向，让豆子到达目标点。需 HTTPS 环境才能使用传感器。
+        </div>
+        <a href="/bean-game/" class="app-link">开始游戏 →</a>
+      </div>
+      
+      <div class="app-card">
+        <div class="app-icon">🧩</div>
+        <div class="app-name">照片拼图</div>
+        <div class="app-desc">
+          从相册选择照片生成拼图，支持 3x3 到 6x6 多种难度。拖拽交换碎片，完成后有烟花庆祝。
+        </div>
+        <a href="/photo-puzzle/" class="app-link">开始游戏 →</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">🧠 AI 工具</h2>
+    <div class="apps-grid">
+      <div class="app-card">
+        <div class="app-icon">📷</div>
+        <div class="app-name">YOLO 标注工具</div>
+        <div class="app-desc">
+          基于 YOLOv8 的图像标注工具，支持目标检测标注。可上传图片进行标注，导出 COCO 格式标注文件。
+        </div>
+        <a href="/yolo/" class="app-link">打开工具 →</a>
+      </div>
+      
+      <div class="app-card">
+        <div class="app-icon">📊</div>
+        <div class="app-name">ETC 数据分析</div>
+        <div class="app-desc">
+          江苏通行宝和安徽 ETC 行业数据分析工具，提供月报、FAQ 查询等功能。
+        </div>
+        <a href="/etc-stats/" class="app-link">查看数据 →</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">🔗 外部服务</h2>
+    <div class="external-apps">
+      <div class="external-card">
+        <div class="external-name">🤖 Dify AI 开发平台</div>
+        <div class="external-desc">
+          开源的 LLM 应用开发平台，支持 GPT 等大语言模型。可创建 AI 应用、工作流、Agent 等。
+        </div>
+        <a href="http://daviddeng.online" style="color: #00ff88; margin-top: 10px; display: inline-block;">访问 →</a>
+      </div>
+      
+      <div class="external-card">
+        <div class="external-name">🔄 N8N 自动化</div>
+        <div class="external-desc">
+          开源的工作流自动化工具，连接各个服务实现流程自动化。（如已部署）
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <footer>
+    <p>© 2026 Daviddeng 开发应用集</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>偷水大作战</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1a1a2e;
+      --bg-mid: #16213e;
+      --water-blue: #0f3460;
+      --water-light: #4cc9f0;
+      --dog-brown: #8b4513;
+      --dog-light: #d2691e;
+      --accent-red: #e94560;
+      --accent-green: #06d6a0;
+      --accent-yellow: #ffd166;
+      --text-light: #eaeaea;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      background-image: 
+        radial-gradient(ellipse at 50% 0%, #1a1a3e 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, #0f346020 0%, transparent 30%),
+        radial-gradient(circle at 80% 60%, #0f346015 0%, transparent 25%);
+      font-family: 'Noto Sans SC', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .game-container {
+      position: relative;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', cursive;
+      color: var(--water-light);
+      font-size: 24px;
+      text-shadow: 4px 4px 0 var(--bg-mid), 0 0 20px var(--water-light);
+      margin-bottom: 10px;
+      animation: titlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-mid);
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 2px solid var(--water-blue);
+    }
+
+    .status-icon {
+      font-size: 24px;
+    }
+
+    .status-label {
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .status-value {
+      font-family: 'Press Start 2P', cursive;
+      color: var(--accent-yellow);
+      font-size: 16px;
+    }
+
+    .game-area {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(180deg, #87ceeb 0%, #228b22 50%, #1a5c1a 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 4px solid var(--bg-mid);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 0 100px rgba(255,255,255,0.1);
+    }
+
+    /* 月亮 */
+    .moon {
+      position: absolute;
+      top: 30px;
+      right: 60px;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #fffacd, #f0e68c);
+      border-radius: 50%;
+      box-shadow: 0 0 30px #fffacd, 0 0 60px #ffd70040;
+    }
+
+    /* 星星 */
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 150px;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 1.5s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* 水塘 */
+    .pond {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 80px;
+      background: linear-gradient(180deg, var(--water-light), var(--water-blue));
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 20px var(--water-light), inset 0 10px 30px rgba(255,255,255,0.2);
+      animation: waterRipple 3s ease-in-out infinite;
+    }
+
+    .pond:hover {
+      transform: translateX(-50%) scale(1.05);
+      box-shadow: 0 0 40px var(--water-light), inset 0 10px 30px rgba(255,255,255,0.3);
+    }
+
+    .pond:active {
+      transform: translateX(-50%) scale(0.95);
+    }
+
+    .pond.disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .pond::before {
+      content: '💧';
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 30px;
+      animation: dropFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes dropFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    @keyframes waterRipple {
+      0%, 100% { border-radius: 50%; }
+      25% { border-radius: 48% 52% 50% 50%; }
+      50% { border-radius: 52% 48% 50% 50%; }
+      75% { border-radius: 50% 50% 48% 52%; }
+    }
+
+    .pond-label {
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Press Start 2P', cursive;
+      font-size: 10px;
+      color: var(--bg-dark);
+      white-space: nowrap;
+      text-shadow: 0 0 5px white;
+    }
+
+    /* 狗 */
+    .dog {
+      position: absolute;
+      bottom: 80px;
+      right: 80px;
+      font-size: 50px;
+      transition: transform 0.3s;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+    }
+
+    .dog.awake {
+      animation: dogBark 0.5s ease-in-out infinite;
+    }
+
+    @keyframes dogBark {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .dog-status {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+      color: var(--accent-red);
+      white-space: nowrap;
+      animation: statusBlink 0.5s ease-in-out infinite;
+    }
+
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* 玩家/水桶 */
+    .player {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      font-size: 40px;
+      transition: transform 0.3s, opacity 0.3s;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+    }
+
+    .player.hidden {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+
+    /* 水缸 */
+    .water-tank {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      width: 80px;
+      height: 100px;
+      background: linear-gradient(90deg, #555, #777, #555);
+      border-radius: 5px 5px 15px 15px;
+      border: 3px solid #333;
+      overflow: hidden;
+    }
+
+    .water-level {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, var(--water-light), var(--water-blue));
+      transition: height 0.5s ease-out;
+    }
+
+    .tank-label {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    .tank-count {
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      color: var(--accent-yellow);
+    }
+
+    /* 提示信息 */
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Press Start 2P', cursive;
+      font-size: 16px;
+      color: white;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .message.show {
+      opacity: 1;
+      animation: messagePop 0.5s ease-out;
+    }
+
+    @keyframes messagePop {
+      0% { transform: translate(-50%, -50%) scale(0); }
+      50% { transform: translate(-50%, -50%) scale(1.2); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* 装饰 - 草 */
+    .grass {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: repeating-linear-gradient(
+        90deg,
+        #228b22 0px,
+        #2d7a2d 10px,
+        #228b22 20px
+      );
+    }
+
+    .grass::before {
+      content: '🌿';
+      position: absolute;
+      bottom: 30px;
+      left: 10%;
+      font-size: 20px;
+    }
+
+    .grass::after {
+      content: '🌿';
+      position: absolute;
+      bottom: 30px;
+      right: 10%;
+      font-size: 20px;
+    }
+
+    /* 控制说明 */
+    .controls {
+      margin-top: 20px;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .controls span {
+      margin: 0 15px;
+    }
+
+    /* 游戏结束遮罩 */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s;
+      z-index: 200;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 32px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px currentColor;
+    }
+
+    .overlay-title.win {
+      color: var(--accent-green);
+    }
+
+    .overlay-title.lose {
+      color: var(--accent-red);
+    }
+
+    .overlay-message {
+      font-size: 18px;
+      color: var(--text-light);
+      margin-bottom: 30px;
+    }
+
+    .restart-btn {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      padding: 15px 30px;
+      background: var(--accent-green);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .restart-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px var(--accent-green);
+    }
+
+    /* 生命值心形 */
+    .hearts {
+      display: flex;
+      gap: 5px;
+    }
+
+    .heart {
+      font-size: 20px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .heart.lost {
+      transform: scale(0.5);
+      opacity: 0.3;
+      filter: grayscale(1);
+    }
+
+    /* 获得水时的动画 */
+    @keyframes waterGet {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-50px) scale(1.3); }
+      100% { transform: translateY(-100px) scale(0); opacity: 0; }
+    }
+
+    .water-particle {
+      position: absolute;
+      font-size: 20px;
+      animation: waterGet 1s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* 被咬动画 */
+    @keyframes hurt {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .player.hurt {
+      animation: hurt 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <div class="header">
+      <h1>🐕 偷水大作战（挑战版）💧</h1>
+    </div>
+    
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-icon">❤️</span>
+        <span class="status-label">生命</span>
+        <div class="hearts" id="hearts">
+          <span class="heart">❤️</span>
+          <span class="heart">❤️</span>
+          <span class="heart">❤️</span>
+        </div>
+      </div>
+      <div class="status-item">
+        <span class="status-icon">🪣</span>
+        <span class="status-label">水量</span>
+        <span class="status-value" id="waterCount">0/30</span>
+      </div>
+      <div class="status-item">
+        <span class="status-icon">🐕</span>
+        <span class="status-label">狗状态</span>
+        <span class="status-value" id="dogStatus">😴 睡觉</span>
+      </div>
+    </div>
+
+    <div class="game-area" id="gameArea">
+      <div class="stars" id="stars"></div>
+      <div class="moon"></div>
+      
+      <div class="water-tank">
+        <span class="tank-label">水缸</span>
+        <div class="water-level" id="waterLevel" style="height: 0%"></div>
+        <span class="tank-count" id="tankCount">0/30</span>
+      </div>
+      
+      <div class="pond" id="pond">
+        <span class="pond-label">点击取水</span>
+      </div>
+      
+      <div class="dog" id="dog">
+        <span class="dog-status" id="dogAlert" style="display: none;">⚠️ 当心!</span>
+        😴
+      </div>
+      
+      <div class="player" id="player">🏃</div>
+      
+      <div class="grass"></div>
+      
+      <div class="message" id="message"></div>
+      
+      <div class="overlay" id="overlay">
+        <div class="overlay-title" id="overlayTitle">游戏结束</div>
+        <div class="overlay-message" id="overlayMessage"></div>
+        <button class="restart-btn" id="restartBtn">再玩一次</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span>💧 点击水塘取水</span>
+      <span>⚠️ 狗醒时不要动!</span>
+    </div>
+  </div>
+
+  <script>
+    // 游戏状态
+    const state = {
+      waterCount: 0,
+      maxWater: 30,
+      lives: 3,
+      maxLives: 3,
+      dogAwake: false,
+      dogTimer: null,
+      canMove: true,
+      gameOver: false
+    };
+
+    // DOM 元素
+    const elements = {
+      pond: document.getElementById('pond'),
+      dog: document.getElementById('dog'),
+      player: document.getElementById('player'),
+      dogStatus: document.getElementById('dogStatus'),
+      dogAlert: document.getElementById('dogAlert'),
+      waterCount: document.getElementById('waterCount'),
+      tankCount: document.getElementById('tankCount'),
+      waterLevel: document.getElementById('waterLevel'),
+      hearts: document.getElementById('hearts'),
+      message: document.getElementById('message'),
+      overlay: document.getElementById('overlay'),
+      overlayTitle: document.getElementById('overlayTitle'),
+      overlayMessage: document.getElementById('overlayMessage'),
+      restartBtn: document.getElementById('restartBtn'),
+      gameArea: document.getElementById('gameArea')
+    };
+
+    // 创建星星
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      for (let i = 0; i < 20; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 2 + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+
+    // 显示消息
+    function showMessage(text, duration = 1500) {
+      elements.message.textContent = text;
+      elements.message.classList.add('show');
+      setTimeout(() => {
+        elements.message.classList.remove('show');
+      }, duration);
+    }
+
+    // 更新UI
+    function updateUI() {
+      elements.waterCount.textContent = `${state.waterCount}/${state.maxWater}`;
+      elements.tankCount.textContent = `${state.waterCount}/${state.maxWater}`;
+      elements.waterLevel.style.height = (state.waterCount / state.maxWater * 100) + '%';
+      
+      // 更新生命值
+      const heartElements = elements.hearts.querySelectorAll('.heart');
+      heartElements.forEach((heart, index) => {
+        if (index >= state.lives) {
+          heart.classList.add('lost');
+        } else {
+          heart.classList.remove('lost');
+        }
+      });
+    }
+
+    // 狗醒来/睡觉
+    function toggleDog(awake) {
+      state.dogAwake = awake;
+      if (awake) {
+        elements.dog.innerHTML = '<span class="dog-status" id="dogAlert">⚠️ 当心!</span>🐕';
+        elements.dog.classList.add('awake');
+        elements.dogStatus.textContent = '⚠️ 清醒';
+        elements.pond.classList.add('disabled');
+        showMessage('狗醒了! 不要动!', 2000);
+      } else {
+        elements.dog.innerHTML = '<span class="dog-status" id="dogAlert" style="display: none;">⚠️ 当心!</span>😴';
+        elements.dog.classList.remove('awake');
+        elements.dogStatus.textContent = '😴 睡觉';
+        elements.pond.classList.remove('disabled');
+        showMessage('狗睡着了...', 1000);
+      }
+    }
+
+    // 随机狗醒 - 完全随机难度
+    function scheduleDogWake() {
+      if (state.gameOver) return;
+      
+      // 睡觉时间：0.5-8秒完全随机
+      const sleepTime = 500 + Math.random() * 7500;
+      state.dogTimer = setTimeout(() => {
+        if (!state.gameOver) {
+          toggleDog(true);
+          // 清醒时间：2-12秒完全随机
+          const awakeTime = 2000 + Math.random() * 10000;
+          setTimeout(() => {
+            if (!state.gameOver && state.dogAwake) {
+              toggleDog(false);
+              scheduleDogWake();
+            }
+          }, awakeTime);
+        }
+      }, sleepTime);
+    }
+
+    // 取水
+    function getWater() {
+      if (state.gameOver || state.dogAwake) return;
+      
+      state.waterCount++;
+      updateUI();
+      
+      // 水花动画
+      const particle = document.createElement('div');
+      particle.className = 'water-particle';
+      particle.textContent = '💧';
+      particle.style.left = '50%';
+      particle.style.bottom = '100px';
+      elements.gameArea.appendChild(particle);
+      setTimeout(() => particle.remove(), 1000);
+      
+      showMessage(`+1 桶水! (${state.waterCount}/${state.maxWater})`, 1000);
+      
+      // 检查胜利
+      if (state.waterCount >= state.maxWater) {
+        gameWin();
+      }
+    }
+
+    // 被咬
+    function getHurt() {
+      if (state.gameOver) return;
+      
+      state.lives--;
+      updateUI();
+      
+      // 受伤动画
+      elements.player.classList.add('hurt');
+      setTimeout(() => elements.player.classList.remove('hurt'), 300);
+      
+      showMessage('被咬了! -1 生命', 1000);
+      
+      // 强制隐藏玩家
+      elements.player.classList.add('hidden');
+      
+      // 1秒后恢复
+      setTimeout(() => {
+        if (!state.gameOver) {
+          elements.player.classList.remove('hidden');
+        }
+      }, 1000);
+      
+      // 检查死亡
+      if (state.lives <= 0) {
+        gameLose();
+      }
+    }
+
+    // 胜利
+    function gameWin() {
+      state.gameOver = true;
+      clearTimeout(state.dogTimer);
+      
+      elements.overlayTitle.textContent = '🎉 胜利!';
+      elements.overlayTitle.className = 'overlay-title win';
+      elements.overlayMessage.textContent = `你成功偷到了${state.maxWater}桶水!`;
+      elements.overlay.classList.add('show');
+    }
+
+    // 失败
+    function gameLose() {
+      state.gameOver = true;
+      clearTimeout(state.dogTimer);
+      
+      elements.overlayTitle.textContent = '💀 游戏结束';
+      elements.overlayTitle.className = 'overlay-title lose';
+      elements.overlayMessage.textContent = '你被狗咬死了...';
+      elements.overlay.classList.add('show');
+    }
+
+    // 重置游戏
+    function resetGame() {
+      state.waterCount = 0;
+      state.lives = state.maxLives;
+      state.dogAwake = false;
+      state.canMove = true;
+      state.gameOver = false;
+      
+      clearTimeout(state.dogTimer);
+      
+      elements.overlay.classList.remove('show');
+      elements.dog.innerHTML = '<span class="dog-status" id="dogAlert" style="display: none;">⚠️ 当心!</span>😴';
+      elements.dog.classList.remove('awake');
+      elements.dogStatus.textContent = '😴 睡觉';
+      elements.pond.classList.remove('disabled');
+      elements.player.classList.remove('hidden');
+      
+      updateUI();
+      scheduleDogWake();
+    }
+
+    // 事件监听
+    elements.pond.addEventListener('click', getWater);
+    elements.restartBtn.addEventListener('click', resetGame);
+
+    // 检测移动（狗醒时）
+    let lastX = 0, lastY = 0;
+    elements.gameArea.addEventListener('mousemove', (e) => {
+      if (state.dogAwake && !state.gameOver) {
+        const x = e.clientX;
+        const y = e.clientY;
+        const dist = Math.sqrt(Math.pow(x - lastX, 2) + Math.pow(y - lastY, 2));
+        
+        if (dist > 30) {
+          getHurt();
+        }
+        lastX = x;
+        lastY = y;
+      }
+    });
+
+    // 初始化
+    createStars();
+    updateUI();
+    scheduleDogWake();
+  </script>
+</body>
+</html>

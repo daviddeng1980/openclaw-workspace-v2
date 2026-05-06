@@ -1,0 +1,18 @@
+{
+  "totalDays": 50,
+  "completedDays": 2,
+  "startDate": "2026-03-30",
+  "lastStudyDate": "2026-03-30",
+  "currentDay": 2,
+  "avgAccuracy": "85%",
+  "totalQuestions": 20,
+  "correctQuestions": 17,
+  "notes": {
+    "挣值计算": false,
+    "ITTO背诵": false,
+    "论文素材": false,
+    "计算题专项": false
+  },
+  "completed": ["Day 1: 信息化+信息技术", "Day 2: IT治理+信息管理"],
+  "nextDay": 3
+}

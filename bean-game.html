@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>豆子滚球游戏</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      overflow: hidden;
+      touch-action: none;
+      font-family: 'PingFang SC', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+    }
+    #gameCanvas {
+      display: block;
+      margin: 0 auto;
+    }
+    #startScreen, #permissionScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      z-index: 100;
+    }
+    #permissionScreen {
+      display: none;
+    }
+    h1 {
+      color: #e94560;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+    }
+    p {
+      color: #a0a0a0;
+      margin-bottom: 2rem;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .btn {
+      background: linear-gradient(45deg, #e94560, #ff6b6b);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+      transition: transform 0.2s;
+    }
+    .btn:active {
+      transform: scale(0.95);
+    }
+    #ui {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: white;
+      font-size: 1rem;
+      z-index: 10;
+    }
+    #debug {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      color: #666;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<div id="permissionScreen">
+  <h1>🎮 豆子滚球</h1>
+  <p>需要获取手机倾斜传感器权限<br>才能控制豆子移动</p>
+  <button class="btn" id="requestPermit">授予权限</button>
+</div>
+
+<div id="startScreen">
+  <h1>🎮 豆子滚球</h1>
+  <p>倾斜手机控制豆子移动<br>把豆子滚到终点吧！</p>
+  <button class="btn" id="startGame">开始游戏</button>
+</div>
+
+<div id="ui">
+  <div>分数: <span id="score">0</span></div>
+</div>
+<div id="debug"></div>
+
+<canvas id="gameCanvas"></canvas>
+
+<script>
+// 游戏配置
+const CONFIG = {
+  beanRadius: 15,
+  friction: 0.98,
+  gravity: 0.3,
+  maxSpeed: 12,
+  sensitivity: 0.8
+};
+
+// 游戏状态
+let canvas, ctx;
+let bean = { x: 0, y: 0, vx: 0, vy: 0 };
+let tilt = { beta: 0, gamma: 0 }; // beta:前后倾斜, gamma:左右倾斜
+let isGameRunning = false;
+let score = 0;
+let target = { x: 0, y: 0, radius: 20 };
+let obstacles = [];
+
+function init() {
+  canvas = document.getElementById('gameCanvas');
+  ctx = canvas.getContext('2d');
+  resize();
+  window.addEventListener('resize', resize);
+  
+  document.getElementById('startGame').addEventListener('click', () => {
+    document.getElementById('startScreen').style.display = 'none';
+    checkPermission();
+  });
+  
+  document.getElementById('requestPermit').addEventListener('click', requestSensorPermission);
+}
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  resetGame();
+}
+
+function resetGame() {
+  bean = {
+    x: canvas.width / 2,
+    y: canvas.height * 0.8,
+    vx: 0,
+    vy: 0
+  };
+  target = {
+    x: canvas.width / 2,
+    y: canvas.height * 0.15,
+    radius: 25
+  };
+  generateObstacles();
+  score = 0;
+  updateUI();
+}
+
+function generateObstacles() {
+  obstacles = [];
+  const numObstacles = Math.floor(canvas.width / 80);
+  for (let i = 0; i < numObstacles; i++) {
+    obstacles.push({
+      x: Math.random() * (canvas.width - 100) + 50,
+      y: canvas.height * 0.3 + Math.random() * canvas.height * 0.4,
+      width: Math.random() * 60 + 40,
+      height: 15
+    });
+  }
+}
+
+// 检查传感器权限 (iOS 13+ 需要)
+function checkPermission() {
+  if (typeof DeviceOrientationEvent !== 'undefined' && 
+      typeof DeviceOrientationEvent.requestPermission === 'function') {
+    // iOS 13+ 需要请求权限
+    document.getElementById('permissionScreen').style.display = 'flex';
+  } else {
+    // 非 iOS 或旧版本
+    startGame();
+  }
+}
+
+function requestSensorPermission() {
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    DeviceOrientationEvent.requestPermission()
+      .then(permission => {
+        if (permission === 'granted') {
+          document.getElementById('permissionScreen').style.display = 'none';
+          startGame();
+        } else {
+          alert('需要传感器权限才能玩游戏！');
+        }
+      })
+      .catch(console.error);
+  }
+}
+
+function startGame() {
+  isGameRunning = true;
+  
+  // 监听设备倾斜
+  window.addEventListener('deviceorientation', handleOrientation);
+  
+  requestAnimationFrame(gameLoop);
+}
+
+function handleOrientation(event) {
+  // beta: -180 to 180 (前后倾斜)
+  // gamma: -90 to 90 (左右倾斜)
+  tilt.beta = event.beta || 0;
+  tilt.gamma = event.gamma || 0;
+  
+  // 限制角度范围
+  tilt.beta = Math.max(-45, Math.min(45, tilt.beta));
+  tilt.gamma = Math.max(-45, Math.min(45, tilt.gamma));
+  
+  document.getElementById('debug').textContent = 
+    `前倾: ${tilt.beta.toFixed(1)}° / 左右: ${tilt.gamma.toFixed(1)}°`;
+}
+
+function gameLoop() {
+  if (!isGameRunning) return;
+  
+  update();
+  render();
+  requestAnimationFrame(gameLoop);
+}
+
+function update() {
+  // 根据倾斜角度施加力
+  const ax = tilt.gamma * CONFIG.sensitivity * 0.05;
+  const ay = tilt.beta * CONFIG.sensitivity * 0.05;
+  
+  bean.vx += ax;
+  bean.vy += ay;
+  
+  // 摩擦力
+  bean.vx *= CONFIG.friction;
+  bean.vy *= CONFIG.friction;
+  
+  // 速度限制
+  const speed = Math.sqrt(bean.vx * bean.vx + bean.vy * bean.vy);
+  if (speed > CONFIG.maxSpeed) {
+    bean.vx = (bean.vx / speed) * CONFIG.maxSpeed;
+    bean.vy = (bean.vy / speed) * CONFIG.maxSpeed;
+  }
+  
+  // 更新位置
+  bean.x += bean.vx;
+  bean.y += bean.vy;
+  
+  // 边界检测
+  if (bean.x < CONFIG.beanRadius) {
+    bean.x = CONFIG.beanRadius;
+    bean.vx *= -0.5;
+  }
+  if (bean.x > canvas.width - CONFIG.beanRadius) {
+    bean.x = canvas.width - CONFIG.beanRadius;
+    bean.vx *= -0.5;
+  }
+  if (bean.y < CONFIG.beanRadius) {
+    bean.y = CONFIG.beanRadius;
+    bean.vy *= -0.5;
+  }
+  if (bean.y > canvas.height - CONFIG.beanRadius) {
+    bean.y = canvas.height - CONFIG.beanRadius;
+    bean.vy *= -0.5;
+  }
+  
+  // 障碍物碰撞
+  obstacles.forEach(obs => {
+    if (bean.x + CONFIG.beanRadius > obs.x && 
+        bean.x - CONFIG.beanRadius < obs.x + obs.width &&
+        bean.y + CONFIG.beanRadius > obs.y && 
+        bean.y - CONFIG.beanRadius < obs.y + obs.height) {
+      // 简单反弹
+      bean.vx *= -0.8;
+      bean.vy *= -0.8;
+    }
+  });
+  
+  // 目标检测
+  const distToTarget = Math.sqrt(
+    Math.pow(bean.x - target.x, 2) + 
+    Math.pow(bean.y - target.y, 2)
+  );
+  
+  if (distToTarget < CONFIG.beanRadius + target.radius) {
+    score += 100;
+    updateUI();
+    resetGame();
+  }
+}
+
+function render() {
+  // 清空画布
+  ctx.fillStyle = '#1a1a2e';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // 绘制网格背景
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 1;
+  const gridSize = 40;
+  for (let x = 0; x < canvas.width; x += gridSize) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, canvas.height);
+    ctx.stroke();
+  }
+  for (let y = 0; y < canvas.height; y += gridSize) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(canvas.width, y);
+    ctx.stroke();
+  }
+  
+  // 绘制目标
+  ctx.beginPath();
+  ctx.arc(target.x, target.y, target.radius, 0, Math.PI * 2);
+  const gradient = ctx.createRadialGradient(target.x, target.y, 0, target.x, target.y, target.radius);
+  gradient.addColorStop(0, '#00ff88');
+  gradient.addColorStop(1, '#00cc6a');
+  ctx.fillStyle = gradient;
+  ctx.fill();
+  ctx.strokeStyle = '#00ff88';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  
+  // 目标光晕
+  ctx.beginPath();
+  ctx.arc(target.x, target.y, target.radius + 10 + Math.sin(Date.now() / 200) * 5, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(0, 255, 136, 0.3)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  
+  // 绘制障碍物
+  obstacles.forEach(obs => {
+    ctx.fillStyle = '#e94560';
+    ctx.shadowColor = '#e94560';
+    ctx.shadowBlur = 10;
+    ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+    ctx.shadowBlur = 0;
+  });
+  
+  // 绘制豆子
+  ctx.beginPath();
+  ctx.arc(bean.x, bean.y, CONFIG.beanRadius, 0, Math.PI * 2);
+  const beanGradient = ctx.createRadialGradient(
+    bean.x - 5, bean.y - 5, 0,
+    bean.x, bean.y, CONFIG.beanRadius
+  );
+  beanGradient.addColorStop(0, '#ffeaa7');
+  beanGradient.addColorStop(1, '#fdcb6e');
+  ctx.fillStyle = beanGradient;
+  ctx.fill();
+  
+  // 豆子阴影
+  ctx.beginPath();
+  ctx.ellipse(bean.x, bean.y + CONFIG.beanRadius + 5, CONFIG.beanRadius * 0.8, 5, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.fill();
+  
+  // 豆子高光
+  ctx.beginPath();
+  ctx.arc(bean.x - 4, bean.y - 4, 4, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.fill();
+  
+  // 绘制倾斜指示器
+  drawTiltIndicator();
+}
+
+function drawTiltIndicator() {
+  const indicatorX = canvas.width - 60;
+  const indicatorY = 60;
+  const radius = 30;
+  
+  // 背景圆
+  ctx.beginPath();
+  ctx.arc(indicatorX, indicatorY, radius, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.1)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  
+  // 中心点
+  ctx.beginPath();
+  ctx.arc(indicatorX, indicatorY, 3, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fill();
+  
+  // 倾斜指示点
+  const dotX = indicatorX + (tilt.gamma / 45) * (radius - 8);
+  const dotY = indicatorY + (tilt.beta / 45) * (radius - 8);
+  
+  ctx.beginPath();
+  ctx.arc(dotX, dotY, 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#e94560';
+  ctx.fill();
+}
+
+function updateUI() {
+  document.getElementById('score').textContent = score;
+}
+
+// 桌面端调试 - 使用键盘
+document.addEventListener('keydown', (e) => {
+  if (!isGameRunning) return;
+  const step = 5;
+  switch(e.key) {
+    case 'ArrowUp': tilt.beta = -20; break;
+    case 'ArrowDown': tilt.beta = 20; break;
+    case 'ArrowLeft': tilt.gamma = -20; break;
+    case 'ArrowRight': tilt.gamma = 20; break;
+  }
+});
+
+document.addEventListener('keyup', (e) => {
+  if (['ArrowUp', 'ArrowDown'].includes(e.key)) tilt.beta = 0;
+  if (['ArrowLeft', 'ArrowRight'].includes(e.key)) tilt.gamma = 0;
+});
+
+init();
+</script>
+
+</body>
+</html>

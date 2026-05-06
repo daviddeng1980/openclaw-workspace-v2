@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安徽交通数智科技 - 重新设计</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --text: #1A1A1A;
+            --text-gray: #666666;
+            --bg-light: #F5F7FA;
+            --bg-white: #FFFFFF;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0 60px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #00D4FF);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,102,255,0.3);
+        }
+        
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A2E 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0,102,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,212,255,0.1) 0%, transparent 50%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(135deg, #00D4FF, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 40px;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--text);
+            border: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .btn-outline:hover {
+            border-color: white;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Features */
+        .features {
+            padding: 120px 60px;
+            background: var(--bg-white);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-gray);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            padding: 40px 30px;
+            background: var(--bg-light);
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            background: white;
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), #00D4FF);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        
+        /* Services */
+        .services {
+            padding: 120px 60px;
+            background: var(--bg-light);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .service-img {
+            height: 240px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-content h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .service-content p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+        
+        .service-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .service-link:hover {
+            gap: 12px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0A0A0A;
+            color: white;
+            padding: 80px 60px 40px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+        
+        .footer-brand p {
+            color: rgba(255,255,255,0.5);
+            margin-top: 20px;
+        }
+        
+        .footer-col h4 {
+            font-size: 16px;
+            margin-bottom: 24px;
+            color: white;
+        }
+        
+        .footer-col a {
+            display: block;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 60px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">交</div>
+            <span>安徽交通数智科技</span>
+        </div>
+        <nav>
+            <a href="#">首页</a>
+            <a href="#">关于我们</a>
+            <a href="#">ETC发行</a>
+            <a href="#">ETC停车</a>
+            <a href="#">ETC加油</a>
+            <a href="#">低空服务</a>
+            <a href="#">新闻动态</a>
+        </nav>
+        <div class="header-actions">
+            <a href="#" class="btn btn-primary">立即咨询</a>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>智慧交通 <span>美好出行</span></h1>
+            <p>安徽交通数智科技 - 专注于智慧交通领域，让出行更便捷、更高效</p>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-white">了解更多</a>
+                <a href="#" class="btn btn-outline">联系我们</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features">
+        <div class="section-header">
+            <h2>我们的服务</h2>
+            <p>全方位智慧交通解决方案</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚗</div>
+                <h3>ETC发行</h3>
+                <p>高效便捷的ETC办理服务</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🅿️</div>
+                <h3>ETC停车</h3>
+                <p>智能停车支付解决方案</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⛽</div>
+                <h3>ETC加油</h3>
+                <p>加油支付一步到位</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚁</div>
+                <h3>低空服务</h3>
+                <p>无人机应用服务</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="services">
+        <div class="section-header">
+            <h2>新闻动态</h2>
+            <p>了解最新资讯</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img">📰</div>
+                <div class="service-content">
+                    <h3>异地灾备中心ETC发行系统正式上线</h3>
+                    <p>为用户提供更加安全可靠的ETC服务</p>
+                    <a href="#" class="service-link">查看详情 →</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">🤝</div>
+                <div class="service-content">
+                    <h3>金寨县委一行至联网公司调研交流</h3>
+                    <p>共同探讨智慧交通发展新模式</p>
+                    <a href="#" class="service-link">查看详情 →</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">🎤</div>
+                <div class="service-content">
+                    <h3>聚焦智慧低空新生态</h3>
+                    <p>亮相2025世界制造业大会</p>
+                    <a href="#" class="service-link">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">交</div>
+                    <span>安徽交通数智科技</span>
+                </div>
+                <p>安徽交通数智科技有限公司成立于2021年，专注于智慧交通领域的创新与发展。</p>
+            </div>
+            <div class="footer-col">
+                <h4>服务产品</h4>
+                <a href="#">ETC发行</a>
+                <a href="#">ETC停车</a>
+                <a href="#">ETC加油</a>
+                <a href="#">低空服务</a>
+            </div>
+            <div class="footer-col">
+                <h4>关于公司</h4>
+                <a href="#">公司简介</a>
+                <a href="#">企业文化</a>
+                <a href="#">发展历程</a>
+                <a href="#">联系我们</a>
+            </div>
+            <div class="footer-col">
+                <h4>关注我们</h4>
+                <a href="#">微信公众号</a>
+                <a href="#">官方微博</a>
+                <a href="#">抖音号</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 安徽交通数智科技有限公司</span>
+            <span>皖ICP备XXXXXXXX号</span>
+        </div>
+    </footer>
+</body>
+</html>
